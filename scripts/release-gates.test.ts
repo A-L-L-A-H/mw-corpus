@@ -111,20 +111,26 @@ describe('release gates', () => {
     assert.doesNotMatch(first.markdown, /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/u)
   })
 
-  it('keeps release verification read-only and changelog-checked', async () => {
+  it('keeps release publication gated, immutable and exact-SHA bound', async () => {
     const workflow = await readFile(path.resolve('.github/workflows/release.yml'), 'utf8')
-    assert.match(workflow, /contents: read/u)
-    assert.match(workflow, /pnpm release:changelog:check/u)
-    assert.match(workflow, /pnpm release:verify/u)
-    assert.doesNotMatch(workflow, /git push|git tag|npm publish|gh release create/u)
+    assert.match(workflow, /name: Release Pipeline/u)
+    assert.match(workflow, /contents: write/u)
+    assert.match(workflow, /environment: production/u)
+    assert.match(workflow, /bun install --frozen-lockfile/u)
+    assert.match(workflow, /bun run release:changelog:check/u)
+    assert.match(workflow, /bun run build:release/u)
+    assert.match(workflow, /bun run release:verify/u)
+    assert.match(workflow, /gh release create/u)
+    assert.doesNotMatch(workflow, /git push --force|force-push/u)
+    assert.doesNotMatch(workflow, /pull_request:/u)
   })
 
-  it('keeps GitHub Release publication explicit, idempotent and opt-in', async () => {
+  it('keeps browser database verification read-only and artifact-only', async () => {
     const workflow = await readFile(path.resolve('.github/workflows/publish-browser-db.yml'), 'utf8')
-    assert.match(workflow, /default: false/u)
-    assert.match(workflow, /if: inputs\.publish == true/u)
-    assert.match(workflow, /gh release view/u)
-    assert.match(workflow, /--clobber/u)
+    assert.match(workflow, /Read-only verification/u)
+    assert.match(workflow, /permissions:\s*\n\s+contents: read/u)
+    assert.match(workflow, /upload-artifact/u)
+    assert.doesNotMatch(workflow, /gh release create/u)
     assert.doesNotMatch(workflow, /^\s*push:/mu)
   })
 })

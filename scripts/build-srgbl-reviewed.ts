@@ -6,7 +6,7 @@ function args() {
   const v=process.argv.slice(2)
   const source=v.indexOf('--input'), output=v.indexOf('--out')
   if(source<0 || output<0 || !v[source+1] || !v[output+1]) throw new Error(
-    'Usage: pnpm exec tsx scripts/build-srgbl-reviewed.ts --input <reviewed-source.json> --out dist/srgbl/reviewed.json [--check]')
+    'Usage: bun run srgbl:build-reviewed --input <reviewed-source.json> --out dist/srgbl/reviewed.json [--check]')
   return {source:resolve(v[source+1]),out:resolve(v[output+1]),check:v.includes('--check')}
 }
 async function main(){

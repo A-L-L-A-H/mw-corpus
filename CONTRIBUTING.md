@@ -11,6 +11,6 @@ MoonWitness Corpus treats data changes as reviewable scholarly/software artifact
 5. Machine-derived records must retain derivation/provenance and must not silently replace source-preserving records.
 6. Generated indexes, embeddings, database projections, and build artifacts are not canonical source data.
 
-Run `pnpm check` before opening a pull request.
+Run `bun run check` before opening a pull request.
 
 See [`docs/CURATION_WORKFLOWS.md`](docs/CURATION_WORKFLOWS.md) for the curator/reviewer roles, source and rights review, evidence review, reconciliation policy, and dataset authoring checklist.

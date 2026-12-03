@@ -15,7 +15,7 @@ if (check) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
   }
   if (current !== markdown) {
-    console.error('CHANGELOG.md is stale; run pnpm release:changelog and commit the result')
+    console.error('CHANGELOG.md is stale; run bun run release:changelog and commit the result')
     process.exitCode = 1
   } else {
     console.log(`CHANGELOG.md is current (${pendingCount} pending, ${appliedCount} applied plans)`)

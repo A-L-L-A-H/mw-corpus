@@ -1,48 +1,652 @@
-name: Release Candidate Verification (No Promotion)
+name: Release Pipeline
 
-# FIX-005: fail-closed audit gate while dev/main histories diverge.
-# No scheduled version bumps, publication, direct main pushes, or ref mutation.
+# Stages: DEV -> CI -> QUALITY GATES -> MERGE MAIN GATE -> BUILD -> VERSION ->
+# RELEASE -> DEPLOY -> HEALTHCHECK -> ROLLBACK.
+# The merge step is an human-approved dev-to-main PR outside this workflow; this
+# pipeline refuses to publish unless the exact release commit is already main.
+# No untrusted event triggers: publication only follows a stable v* tag or a
+# protected manual dispatch on main.
+
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
+    inputs:
+      version:
+        description: Stable SemVer release version (MAJOR.MINOR.PATCH), without v
+        required: true
+        type: string
+      commit:
+        description: Optional exact 40-hex commit SHA that must equal main HEAD
+        required: false
+        type: string
+      deploy:
+        description: Deploy after release (tag pushes deploy automatically)
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: corpus-release-candidate-${{ github.ref }}
-  cancel-in-progress: true
+  group: corpus-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BUN_VERSION: 1.4.5
+  NODE_VERSION: 24
 
 jobs:
-  verify-candidate:
+  # PREFLIGHT / MERGE MAIN GATE. Read-only and fail-closed.
+  preflight:
+    name: Preflight and merge gate
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.validate.outputs.version }}
+      tag: ${{ steps.validate.outputs.tag }}
+      commit: ${{ steps.validate.outputs.commit }}
+      is_tag_event: ${{ steps.validate.outputs.is_tag_event }}
+      npm_enabled: ${{ steps.validate.outputs.npm_enabled }}
+      previous_tag: ${{ steps.validate.outputs.previous_tag }}
+      image_repository: ${{ steps.validate.outputs.image_repository }}
     steps:
-      - name: Checkout exact candidate commit
+      - name: Checkout exact trigger ref
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Set up pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - name: Validate version, exact commit, main ancestry, and release identity
+        id: validate
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          fail() { printf 'RELEASE BLOCKED: %s\n' "$*" >&2; exit 1; }
+
+          git fetch origin refs/heads/main:refs/remotes/origin/main --no-tags
+          MAIN_SHA=$(git rev-parse refs/remotes/origin/main)
+
+          if [ "$GITHUB_EVENT_NAME" = 'workflow_dispatch' ]; then
+            [ "$GITHUB_REF" = 'refs/heads/main' ] || fail "manual release must run on main, got $GITHUB_REF"
+            IS_TAG_EVENT='false'
+            VERSION="$INPUT_VERSION"
+            [ -n "$VERSION" ] || fail 'version input is required'
+            SOURCE_SHA=$(git rev-parse HEAD)
+            [ "$SOURCE_SHA" = "$MAIN_SHA" ] || fail "checked out commit $SOURCE_SHA is not main HEAD $MAIN_SHA"
+            if [ -n "$INPUT_COMMIT" ]; then
+              [[ "$INPUT_COMMIT" =~ ^[0-9a-f]{40}$ ]] || fail 'commit input must be a 40-hex SHA'
+              [ "$INPUT_COMMIT" = "$SOURCE_SHA" ] || fail "commit input $INPUT_COMMIT does not equal main HEAD $SOURCE_SHA"
+            fi
+            git merge-base --is-ancestor "$MAIN_SHA" "$SOURCE_SHA" || fail 'main is not an ancestor of the source commit'
+          elif [ "$GITHUB_EVENT_NAME" = 'push' ]; then
+            IS_TAG_EVENT='true'
+            TAG_FROM_REF="$GITHUB_REF_NAME"
+            [[ "$TAG_FROM_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "tag $TAG_FROM_REF is not a stable SemVer v* tag"
+            VERSION="${TAG_FROM_REF#v}"
+            SOURCE_SHA=$(git rev-list -n 1 "$TAG_FROM_REF")
+            [ "$SOURCE_SHA" = "$MAIN_SHA" ] || fail "tag $TAG_FROM_REF points to $SOURCE_SHA, not main HEAD $MAIN_SHA"
+          else
+            fail "unsupported trigger: $GITHUB_EVENT_NAME"
+          fi
+
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "version $VERSION is not stable SemVer MAJOR.MINOR.PATCH"
+          TAG="v$VERSION"
+
+          RELEASE_VERSION=$(node -p "require('./release/corpus-release.json').version")
+          PACKAGE_VERSION=$(node -p "require('./package.json').version")
+          [ "$VERSION" = "$RELEASE_VERSION" ] || fail "version $VERSION does not match release/corpus-release.json ($RELEASE_VERSION)"
+          [ "$VERSION" = "$PACKAGE_VERSION" ] || fail "version $VERSION does not match package.json ($PACKAGE_VERSION)"
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            fail "GitHub release $TAG already exists"
+          fi
+
+          if [ "$IS_TAG_EVENT" = 'false' ]; then
+            if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+              fail "tag $TAG already exists; do not retag"
+            fi
+          fi
+
+          test -f bun.lock || fail 'root bun.lock is not tracked'
+          test -f apps/web/bun.lock || fail 'apps/web/bun.lock is not tracked'
+          if compgen -G '*-lock.yaml' >/dev/null || compgen -G '*-workspace.yaml' >/dev/null; then
+            fail 'legacy lock/workspace files remain in the repository'
+          fi
+          grep -q 'bun install --frozen-lockfile' Dockerfile || fail 'Dockerfile does not install with bun --frozen-lockfile'
+          grep -q 'bun.lock' Dockerfile || fail 'Dockerfile does not copy bun.lock'
+
+          COPY_REFS=$(grep -Eo 'COPY[[:space:]]+[^[:space:]]+' Dockerfile | awk '{print $2}' || true)
+          for ref in $COPY_REFS; do
+            case "$ref" in
+              *-lock.yaml|*-workspace.yaml) fail "Dockerfile copies removed file $ref" ;;
+            esac
+          done
+
+          PREVIOUS_TAG=''
+          PREVIOUS_TAGS=$(git ls-remote --tags origin 'refs/tags/v*' | awk '{print $2}' | sed 's#^refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | grep -v "^${TAG}$" | sort -V || true)
+          for candidate in $PREVIOUS_TAGS; do
+            git fetch origin "refs/tags/$candidate:refs/tags/$candidate" --no-tags >/dev/null 2>&1 || continue
+            CANDIDATE_SHA=$(git rev-list -n 1 "$candidate" 2>/dev/null || true)
+            if [ -n "$CANDIDATE_SHA" ] && git merge-base --is-ancestor "$CANDIDATE_SHA" "$MAIN_SHA"; then
+              PREVIOUS_TAG="$candidate"
+            fi
+          done
+
+          NPM_ENABLED=$(node -p "String(require('./release/package-contract.json').npmPublishEnabled)")
+          IMAGE_REPOSITORY="ghcr.io/$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+
+          printf 'Release candidate: version=%s tag=%s commit=%s tag_event=%s previous=%s npm_enabled=%s\n' \
+            "$VERSION" "$TAG" "$SOURCE_SHA" "$IS_TAG_EVENT" "${PREVIOUS_TAG:-none}" "$NPM_ENABLED"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "commit=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+          echo "is_tag_event=$IS_TAG_EVENT" >> "$GITHUB_OUTPUT"
+          echo "npm_enabled=$NPM_ENABLED" >> "$GITHUB_OUTPUT"
+          echo "previous_tag=$PREVIOUS_TAG" >> "$GITHUB_OUTPUT"
+          echo "image_repository=$IMAGE_REPOSITORY" >> "$GITHUB_OUTPUT"
+
+  # CI. Full corpus/application check plus runtime API smoke test.
+  ci:
+    name: CI gates
+    needs: [preflight]
+    if: needs.preflight.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact release commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: 10.33.4
-          run_install: false
+          ref: ${{ needs.preflight.outputs.commit }}
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
-          cache: pnpm
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Set up bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
       - name: Install locked dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Verify changelog matches release plans
-        run: pnpm release:changelog:check
-      - name: Build and validate release candidate without publishing
-        run: pnpm build:release
-      - name: Verify deterministic release checksums and manifest
-        run: pnpm release:verify
-      - name: Upload candidate evidence only
+        run: bun install --frozen-lockfile
+      - name: Run full check gate
+        run: bun run check
+      - name: Smoke test Fastify API Engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PORT=3199
+          bun run serve > /tmp/moonwitness-api.log 2>&1 &
+          API_PID=$!
+          trap 'kill -9 "$API_PID" 2>/dev/null || true' EXIT
+          ready=0
+          for _ in {1..30}; do
+            if curl --fail --silent --show-error http://127.0.0.1:3199/v1/health > /tmp/mw-health.json; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/moonwitness-api.log
+            exit 1
+          fi
+          grep -q '"status":"healthy"' /tmp/mw-health.json
+          curl --fail --silent --show-error http://127.0.0.1:3199/metrics | grep -q 'corpus_indexed_records_total'
+          curl --fail --silent --show-error http://127.0.0.1:3199/v1/traditions | grep -q '"success":true'
+          curl --fail --silent --show-error 'http://127.0.0.1:3199/v1/search?q=mercy' | grep -q '"success":true'
+
+  # QUALITY GATES. Deterministic release material with no publication.
+  quality:
+    name: Release quality gates
+    needs: [preflight]
+    if: needs.preflight.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    outputs:
+      artifact_name: ${{ steps.bundle.outputs.artifact_name }}
+    steps:
+      - name: Checkout exact release commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.preflight.outputs.commit }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Set up bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Verify generated changelog
+        run: bun run release:changelog:check
+      - name: Build deterministic release
+        run: bun run build:release
+      - name: Verify byte-deterministic release
+        run: bun run release:verify
+      - name: Run aggregate release gate
+        run: bun run check:release
+      - name: Pack deterministic release bundle and notes
+        id: bundle
+        shell: bash
+        env:
+          VERSION: ${{ needs.preflight.outputs.version }}
+          COMMIT: ${{ needs.preflight.outputs.commit }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+          IMAGE_REPOSITORY: ${{ needs.preflight.outputs.image_repository }}
+        run: |
+          set -euo pipefail
+          node -e "const m=require('./dist/release/release-manifest.json'); if (m.corpusReleaseVersion !== process.env.VERSION) throw new Error('release manifest version mismatch')"
+          mkdir -p artifacts
+          BUNDLE="moonwitness-corpus-${VERSION}.tar.gz"
+          tar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner \
+            -cf - -C dist/release . | gzip -n > "artifacts/${BUNDLE}"
+          (
+            cd artifacts
+            sha256sum "$BUNDLE" > "${BUNDLE}.sha256"
+          )
+          {
+            printf '# MoonWitness Corpus %s\n\n' "$VERSION"
+            printf -- '- Commit: `%s`\n' "$COMMIT"
+            printf -- '- Tag: `%s`\n' "$TAG"
+            printf -- '- Bundle: `%s`\n' "$BUNDLE"
+            printf -- '- Image: `%s:%s`\n\n' "$IMAGE_REPOSITORY" "$TAG"
+            cat CHANGELOG.md
+          } > artifacts/RELEASE_NOTES.md
+          echo "artifact_name=corpus-release-${COMMIT}" >> "$GITHUB_OUTPUT"
+      - name: Upload release evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: corpus-candidate-${{ github.sha }}
-          path: dist/release/
+          name: ${{ steps.bundle.outputs.artifact_name }}
+          path: artifacts/*
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
+
+  # VERSION. Stable tag is created only after CI and quality gates pass.
+  tag-version:
+    name: Create stable version tag
+    needs: [preflight, ci, quality]
+    if: needs.preflight.outputs.is_tag_event == 'false' && needs.ci.result == 'success' && needs.quality.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout exact release commit with credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.preflight.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Create immutable annotated tag
+        shell: bash
+        env:
+          VERSION: ${{ needs.preflight.outputs.version }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+          COMMIT: ${{ needs.preflight.outputs.commit }}
+        run: |
+          set -euo pipefail
+          fail() { printf 'RELEASE BLOCKED: %s\n' "$*" >&2; exit 1; }
+          [ "$(git rev-parse HEAD)" = "$COMMIT" ] || fail 'checkout commit mismatch'
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            fail "tag $TAG already exists; no retag or force update"
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "$TAG" "$COMMIT" -m "MoonWitness Corpus $VERSION"
+          git push origin "refs/tags/$TAG"
+
+  # BUILD. Deterministic GHCR image from the exact release commit.
+  build-image:
+    name: Build and push release image
+    needs: [preflight, ci, quality, tag-version]
+    if: |
+      always() &&
+      needs.preflight.result == 'success' &&
+      needs.ci.result == 'success' &&
+      needs.quality.result == 'success' &&
+      (needs.tag-version.result == 'success' || needs.tag-version.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout exact release commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.preflight.outputs.commit }}
+          persist-credentials: false
+      - name: Verify exact checkout commit
+        shell: bash
+        env:
+          COMMIT: ${{ needs.preflight.outputs.commit }}
+        run: |
+          set -euo pipefail
+          [ "$(git rev-parse HEAD)" = "$COMMIT" ] || { echo 'RELEASE BLOCKED: checkout commit mismatch' >&2; exit 1; }
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # v3.11.1
+      - name: Log in to GHCR
+        uses: docker/login-action@74a5d142397b4f367a81961eba4e8cd7edddf772 # v3.4.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Resolve image tags
+        id: image
+        shell: bash
+        env:
+          VERSION: ${{ needs.preflight.outputs.version }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+          COMMIT: ${{ needs.preflight.outputs.commit }}
+          REPOSITORY: ${{ needs.preflight.outputs.image_repository }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo 'RELEASE BLOCKED: only stable versions get release tags' >&2; exit 1; }
+          {
+            echo "tags<<EOF"
+            echo "$REPOSITORY:$TAG"
+            echo "$REPOSITORY:sha-$COMMIT"
+            echo "$REPOSITORY:latest"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - name: Build and push image
+        id: build
+        uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6.15.0
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: ${{ steps.image.outputs.tags }}
+          cache-from: type=gha,scope=mw-corpus-release
+          cache-to: type=gha,mode=max,scope=mw-corpus-release
+
+  # RELEASE. GitHub release with immutable assets only after tag and image exist.
+  github-release:
+    name: Create GitHub release
+    needs: [preflight, quality, build-image]
+    if: always() && needs.preflight.result == 'success' && needs.quality.result == 'success' && needs.build-image.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout exact release commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download verified release evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.quality.outputs.artifact_name }}
+          path: artifacts
+      - name: Verify tag and artifact checksums
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+          COMMIT: ${{ needs.preflight.outputs.commit }}
+          VERSION: ${{ needs.preflight.outputs.version }}
+        run: |
+          set -euo pipefail
+          fail() { printf 'RELEASE BLOCKED: %s\n' "$*" >&2; exit 1; }
+          git fetch origin "refs/tags/$TAG:refs/tags/$TAG" --no-tags
+          [ "$(git rev-list -n 1 "$TAG")" = "$COMMIT" ] || fail "tag $TAG does not point to $COMMIT"
+          [ -f "artifacts/moonwitness-corpus-${VERSION}.tar.gz" ] || fail 'release bundle is missing'
+          (
+            cd artifacts
+            sha256sum -c *.sha256
+          )
+      - name: Create GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+          VERSION: ${{ needs.preflight.outputs.version }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "MoonWitness Corpus $VERSION" \
+            --notes-file artifacts/RELEASE_NOTES.md \
+            --verify-tag \
+            artifacts/*.tar.gz artifacts/*.sha256
+
+  # NPM. Real publication only when the checked-in contract and token authorize it.
+  publish-npm:
+    name: Publish npm packages when authorized
+    needs: [preflight, quality, github-release]
+    if: always() && needs.github-release.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout exact release commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.preflight.outputs.commit }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Set up bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - name: Decide publication
+        id: decision
+        shell: bash
+        env:
+          NPM_ENABLED: ${{ needs.preflight.outputs.npm_enabled }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "$NPM_ENABLED" != 'true' ]; then
+            echo 'SKIPPED: release/package-contract.json has publication disabled.'
+            exit 0
+          fi
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo 'SKIPPED: NPM_TOKEN is not configured in the production environment.'
+            exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - name: Install locked dependencies
+        if: steps.decision.outputs.publish == 'true'
+        run: bun install --frozen-lockfile
+      - name: Restore release tarballs
+        if: steps.decision.outputs.publish == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.quality.outputs.artifact_name }}
+          path: artifacts
+      - name: Publish packages
+        if: steps.decision.outputs.publish == 'true'
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          BUNDLE=$(find artifacts -maxdepth 1 -name '*.tar.gz' -print -quit)
+          [ -n "$BUNDLE" ] || { echo 'RELEASE BLOCKED: release bundle is missing' >&2; exit 1; }
+          mkdir -p dist
+          tar -xzf "$BUNDLE" -C dist
+          bun run release:publish
+
+  # DEPLOY. Opt-in on manual dispatch; stable tag pushes deploy automatically.
+  deploy:
+    name: Deploy production image
+    needs: [preflight, build-image, github-release]
+    if: |
+      always() &&
+      needs.github-release.result == 'success' &&
+      (needs.preflight.outputs.is_tag_event == 'true' || inputs.deploy == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Deploy selected image over SSH
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_APP_DIR: ${{ secrets.DEPLOY_APP_DIR }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          IMAGE_REPOSITORY: ${{ needs.preflight.outputs.image_repository }}
+          IMAGE_TAG: ${{ needs.preflight.outputs.tag }}
+        run: |
+          set -euo pipefail
+          fail() { printf 'DEPLOY BLOCKED: %s\n' "$*" >&2; exit 1; }
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_APP_DIR DEPLOY_KNOWN_HOSTS; do
+            eval "value=\${$name:-}"
+            [ -n "$value" ] || fail "missing production secret $name"
+          done
+          install -m 700 -d ~/.ssh
+          install -m 600 /dev/null ~/.ssh/mw_corpus_deploy
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/mw_corpus_deploy
+          install -m 600 /dev/null ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          IMAGE_REF="$IMAGE_REPOSITORY:$IMAGE_TAG"
+          ssh -i ~/.ssh/mw_corpus_deploy \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            bash -s -- "$DEPLOY_APP_DIR" "$IMAGE_REF" <<'REMOTE'
+          set -euo pipefail
+          APP_DIR="$1"
+          IMAGE_REF="$2"
+          cd "$APP_DIR"
+          test -f docker-compose.yml
+          printf 'services:\n  corpus-engine:\n    image: %s\n' "$IMAGE_REF" > .mw-corpus-release.override.yml
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml pull corpus-engine
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml up -d --no-build --remove-orphans corpus-engine
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml ps corpus-engine
+          REMOTE
+
+  # HEALTHCHECK. Production smoke test from outside the deployed host.
+  healthcheck:
+    name: Healthcheck and smoke test
+    needs: [preflight, deploy]
+    if: always() && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Verify health and smoke endpoints
+        shell: bash
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+        run: |
+          set -euo pipefail
+          [ -n "$HEALTHCHECK_URL" ] || { echo 'HEALTHCHECK BLOCKED: HEALTHCHECK_URL is not configured' >&2; exit 1; }
+          BASE="${HEALTHCHECK_URL%/}"
+          ready=0
+          for _ in {1..30}; do
+            if curl --fail --silent --show-error "$BASE/v1/health" > /tmp/prod-health.json; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          [ "$ready" -eq 1 ] || { echo 'HEALTHCHECK FAILED: /v1/health never became healthy' >&2; exit 1; }
+          grep -q '"status":"healthy"' /tmp/prod-health.json
+          curl --fail --silent --show-error "$BASE/v1/traditions" | grep -q '"success":true'
+          curl --fail --silent --show-error "$BASE/v1/search?q=mercy" | grep -q '"success":true'
+
+  # ROLLBACK. Re-deploys the previous immutable stable tag; never retags.
+  rollback:
+    name: Roll back to previous stable image
+    needs: [preflight, build-image, deploy, healthcheck]
+    if: |
+      always() &&
+      needs.preflight.result == 'success' &&
+      (needs.deploy.result == 'failure' || needs.healthcheck.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Deploy previous stable image
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_APP_DIR: ${{ secrets.DEPLOY_APP_DIR }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+          IMAGE_REPOSITORY: ${{ needs.preflight.outputs.image_repository }}
+          PREVIOUS_TAG: ${{ needs.preflight.outputs.previous_tag }}
+        run: |
+          set -euo pipefail
+          fail() { printf 'ROLLBACK BLOCKED: %s\n' "$*" >&2; exit 1; }
+          [ -n "$PREVIOUS_TAG" ] || fail 'no previous immutable stable tag exists; manual recovery required'
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_APP_DIR DEPLOY_KNOWN_HOSTS HEALTHCHECK_URL; do
+            eval "value=\${$name:-}"
+            [ -n "$value" ] || fail "missing production secret $name"
+          done
+          install -m 700 -d ~/.ssh
+          install -m 600 /dev/null ~/.ssh/mw_corpus_rollback
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/mw_corpus_rollback
+          install -m 600 /dev/null ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          IMAGE_REF="$IMAGE_REPOSITORY:$PREVIOUS_TAG"
+          ssh -i ~/.ssh/mw_corpus_rollback \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            bash -s -- "$DEPLOY_APP_DIR" "$IMAGE_REF" <<'REMOTE'
+          set -euo pipefail
+          APP_DIR="$1"
+          IMAGE_REF="$2"
+          cd "$APP_DIR"
+          test -f docker-compose.yml
+          printf 'services:\n  corpus-engine:\n    image: %s\n' "$IMAGE_REF" > .mw-corpus-release.override.yml
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml pull corpus-engine
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml up -d --no-build --remove-orphans corpus-engine
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml ps corpus-engine
+          REMOTE
+          BASE="${HEALTHCHECK_URL%/}"
+          ready=0
+          for _ in {1..30}; do
+            if curl --fail --silent --show-error "$BASE/v1/health" > /tmp/rollback-health.json; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          [ "$ready" -eq 1 ] || fail "rollback image $PREVIOUS_TAG did not become healthy"
+          grep -q '"status":"healthy"' /tmp/rollback-health.json
+          printf 'Rolled back to %s\n' "$PREVIOUS_TAG"

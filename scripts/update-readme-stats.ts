@@ -16,7 +16,7 @@ async function main() {
   const editions = await readJson<{ editions: unknown[] }>('config/editions.json')
 
   const dbPath = path.join(root, 'dist/corpus.sqlite')
-  if (!existsSync(dbPath)) throw new Error('dist/corpus.sqlite not found. Run pnpm build:sqlite first.')
+  if (!existsSync(dbPath)) throw new Error('dist/corpus.sqlite not found. Run bun run build:sqlite first.')
 
   const db = new DatabaseSync(dbPath)
   const indexedRecords = count(db, 'SELECT COUNT(*) AS count FROM contents')

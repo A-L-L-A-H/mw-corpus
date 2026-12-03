@@ -67,8 +67,8 @@ export async function verifySealed(indexPath = DEFAULT_INDEX, catalogPath = DEFA
 
 export function usage(): string {
   return [
-    'Usage: pnpm keys:seal -- --records <document.json> --out <index.json> [--catalog <catalog.json>] [--allow-synthetic]',
-    '       pnpm keys:seal -- --check [<index.json>] [--catalog <catalog.json>]',
+    'Usage: bun run keys:seal -- --records <document.json> --out <index.json> [--catalog <catalog.json>] [--allow-synthetic]',
+    '       bun run keys:seal -- --check [<index.json>] [--catalog <catalog.json>]',
     '',
     'The document is {"methodVersion","deepLinkBase","entries":[...],"synthetic"?:boolean}.',
     'Coverage of one CLI run: seal -> export -> write, or verify an existing seal against the trusted catalog.',

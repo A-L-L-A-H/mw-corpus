@@ -1,12 +1,8 @@
 #!/usr/bin/env node
-// apps/web is an independent npm project and is excluded from the pnpm
-// workspace ("!apps/web" in pnpm-workspace.yaml), so a root `pnpm install`
-// never provides `next`. `npm ci` also deletes node_modules before it installs,
-// so an interrupted install leaves a tree that exists but has no `next` binary,
-// which `pnpm dev` reports only as the opaque
-// "[web] 'next' is not recognized as an internal or external command".
-// This script detects that state and repairs it, so `pnpm dev` runs from a
-// fresh clone. `--check` reports without touching the filesystem.
+// apps/web is an independent bun project and is excluded from the root
+// workspace ("!apps/web" in root workspace config), so a root `bun install`
+// never provides `next`. A frozen install must run inside apps/web; this
+// script detects an incomplete tree and repairs it. `--check` is read-only.
 import { existsSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join, resolve } from 'node:path'
@@ -22,8 +18,8 @@ if (!existsSync(join(webDir, 'package.json'))) {
 /** Everything that a usable apps/web install must contain, with the reason it matters. */
 function problems() {
   const found = []
-  if (!existsSync(join(webDir, 'node_modules', '.package-lock.json')))
-    found.push('node_modules/.package-lock.json is absent, so no npm install ever completed')
+  if (!existsSync(join(webDir, 'bun.lock')))
+    found.push('apps/web/bun.lock is absent, so the frozen web install has no lockfile')
   if (!existsSync(join(webDir, 'node_modules', 'next', 'package.json')))
     found.push('node_modules/next/package.json is absent, so the next binary does not exist')
   else if (!['next', 'next.cmd'].some(shim => existsSync(join(webDir, 'node_modules', '.bin', shim))))
@@ -32,12 +28,12 @@ function problems() {
 }
 
 function explain(found, reason) {
-  const lines = [reason, ...found.map(reason => '  - ' + reason), '',
-    'apps/web is excluded from the pnpm workspace, so a root `pnpm install` never installs it.',
+  const lines = [reason, ...found.map(item => '  - ' + item), '',
+    'apps/web is excluded from the root workspace, so a root `bun install` never installs it.',
     'The install must be run inside apps/web and must run to completion:',
     '',
     '  cd apps/web',
-    '  npm ci',
+    '  bun install --frozen-lockfile',
     '']
   console.error(lines.join('\n'))
 }
@@ -50,14 +46,14 @@ if (checkOnly) {
 }
 
 explain(initial, 'apps/web dependencies are missing or incomplete; installing them now:')
-const install = spawnSync('npm ci', { cwd: webDir, stdio: 'inherit', shell: true })
+const install = spawnSync('bun install --frozen-lockfile', { cwd: webDir, stdio: 'inherit', shell: true })
 if (install.error || install.status !== 0) {
-  console.error(`\nnpm ci failed inside apps/web (${install.error?.message ?? 'exit ' + install.status}).`)
+  console.error(`\nbun install failed inside apps/web (${install.error?.message ?? 'exit ' + install.status}).`)
   process.exit(1)
 }
 
 const remaining = problems()
 if (remaining.length) {
-  explain(remaining, 'npm ci completed but apps/web is still incomplete:')
+  explain(remaining, 'bun install completed but apps/web is still incomplete:')
   process.exit(1)
 }

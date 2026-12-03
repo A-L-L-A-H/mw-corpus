@@ -21,7 +21,7 @@ Pusat dokumentasi arsitektur, spesifikasi teknis, pedoman upstream ingestion, da
 - **[Product Narrative — Witness → Message](./MOONWITNESS-P19-PRODUCT-NARRATIVE.md)** — preserve the original public story and explain Quran-anchored/neutral research lenses without conflating claims with scripture.
 - **[SRGBL v8 Implementation & UX Blueprint](./MOONWITNESS-SRGBL-V8-BLUEPRINT.md)** — record contracts, UI architecture, API/static ingestion, review and release stages.
 - **[38 Atomic Local-AI Issues / Microtask Register](./MOONWITNESS-P19-MICROTASKS.md)** — real GitHub Issues #452–#489, parent-task crosswalk and dependency order.
-- **[Local AI Handoff — NO NEW BRANCHES](./MOONWITNESS-LOCAL-AI-HANDOFF.md)** — exact Node/pnpm/test commands, one issue at a time, direct dev only.
+- **[Local AI Handoff — NO NEW BRANCHES](./MOONWITNESS-LOCAL-AI-HANDOFF.md)** — exact Node/bun/test commands, one issue at a time, direct dev only.
 - **[P19 Register Reconciliation](./P19-REGISTER-RECONCILIATION.md)** — the microtask register checked against commit evidence, including the two L19 anomalies and the tags that crossed.
 - [Machine-readable Microtask Manifest](./MOONWITNESS-P19-MICROTASKS.json) — source of small-issue file scope, tests and GitHub issue IDs.
 
@@ -100,17 +100,17 @@ Pusat dokumentasi arsitektur, spesifikasi teknis, pedoman upstream ingestion, da
 
 ```bash
 # Sinkronisasi hulu
-pnpm sync:all          # Sinkronisasi live seluruh 12 tradisi
-pnpm sync:ummah        # Sinkronisasi Islam (Hadits, Doa, Quran)
-pnpm upstream:audit    # Audit konektivitas & latensi API hulu
+bun run sync:all          # Sinkronisasi live seluruh 12 tradisi
+bun run sync:ummah        # Sinkronisasi Islam (Hadits, Doa, Quran)
+bun run upstream:audit    # Audit konektivitas & latensi API hulu
 
 # Menjalankan Fastify Engine
-pnpm serve             # Menjalankan Fastify REST API di port 3000
-pnpm api:dev           # Mode developer dengan auto-reload
+bun run serve             # Menjalankan Fastify REST API di port 3000
+bun run api:dev           # Mode developer dengan auto-reload
 
 # Validasi & Pengujian
-pnpm check             # Full verification gate (Test + Validate + Build + Release)
-pnpm test              # 146+ unit tests
-pnpm validate          # Validasi semantik 537k+ records
-pnpm build:sqlite      # Rebuild embedded database dist/corpus.sqlite
+bun run check             # Full verification gate (Test + Validate + Build + Release)
+bun run test              # 146+ unit tests
+bun run validate          # Validasi semantik 537k+ records
+bun run build:sqlite      # Rebuild embedded database dist/corpus.sqlite
 ```

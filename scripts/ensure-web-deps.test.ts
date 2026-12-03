@@ -14,12 +14,12 @@ function write(file: string) {
 }
 
 /** A throwaway repository root containing only the apps/web files a layout asks for. */
-function makeRepo(layout: { marker?: boolean; manifest?: boolean; shim?: boolean }) {
+function makeRepo(layout: { lockfile?: boolean; manifest?: boolean; shim?: boolean }) {
   const root = mkdtempSync(join(tmpdir(), 'mw-web-deps-'))
   const web = join(root, 'apps', 'web')
   mkdirSync(web, { recursive: true })
   writeFileSync(join(web, 'package.json'), '{}\n')
-  if (layout.marker) write(join(web, 'node_modules', '.package-lock.json'))
+  if (layout.lockfile) write(join(web, 'bun.lock'))
   if (layout.manifest) write(join(web, 'node_modules', 'next', 'package.json'))
   if (layout.shim) write(join(web, 'node_modules', '.bin', 'next.cmd'))
   return root
@@ -31,7 +31,7 @@ function check(root: string) {
 }
 
 test('a complete apps/web install passes the check silently', () => {
-  const root = makeRepo({ marker: true, manifest: true, shim: true })
+  const root = makeRepo({ lockfile: true, manifest: true, shim: true })
   try {
     const result = check(root)
     assert.equal(result.status, 0)
@@ -46,20 +46,20 @@ test('a fresh clone reports the missing install instead of the opaque next error
   try {
     const result = check(root)
     assert.equal(result.status, 1)
-    assert.match(result.stderr, /node_modules\/\.package-lock\.json is absent/)
+    assert.match(result.stderr, /apps\/web\/bun\.lock is absent/)
     assert.match(result.stderr, /node_modules\/next\/package\.json is absent/)
-    assert.match(result.stderr, /npm ci/)
-    // --check must never repair: running npm ci here would create this marker.
-    assert.equal(existsSync(join(root, 'apps', 'web', 'node_modules', '.package-lock.json')), false)
+    assert.match(result.stderr, /bun install --frozen-lockfile/)
+    // --check must never repair: running the install here would create this lockfile.
+    assert.equal(existsSync(join(root, 'apps', 'web', 'bun.lock')), false)
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
 })
 
-test('an interrupted npm ci is detected through the missing next shim', () => {
+test('an interrupted bun install is detected through the missing next shim', () => {
   // This is the exact shape that produced "[web] 'next' is not recognized":
   // the next package directory survives, its .bin shim does not.
-  const root = makeRepo({ marker: true, manifest: true, shim: false })
+  const root = makeRepo({ lockfile: true, manifest: true, shim: false })
   try {
     const result = check(root)
     assert.equal(result.status, 1)
@@ -70,8 +70,8 @@ test('an interrupted npm ci is detected through the missing next shim', () => {
   }
 })
 
-test('a missing next package is reported even when the install marker exists', () => {
-  const root = makeRepo({ marker: true, manifest: false, shim: true })
+test('a missing next package is reported even when the lockfile exists', () => {
+  const root = makeRepo({ lockfile: true, manifest: false, shim: true })
   try {
     const result = check(root)
     assert.equal(result.status, 1)

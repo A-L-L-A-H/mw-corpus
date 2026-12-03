@@ -236,6 +236,6 @@ if (action === 'list') {
     process.exitCode = 1
   })
 } else {
-  console.log('Usage: pnpm upstream:list | pnpm upstream:audit')
+  console.log('Usage: bun run upstream:list | bun run upstream:audit')
   process.exitCode = 1
 }

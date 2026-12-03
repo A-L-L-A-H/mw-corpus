@@ -8,7 +8,7 @@ function args(){
   const values=process.argv.slice(2)
   const source=values.indexOf('--input'),output=values.indexOf('--out')
   if(source<0||!values[source+1]) throw new Error(
-    'Usage: pnpm srgbl:export-static --input dist/srgbl/reviewed.json [--out apps/web/public/research/srgbl/reviewed.json] [--check]')
+    'Usage: bun run srgbl:export-static --input dist/srgbl/reviewed.json [--out apps/web/public/research/srgbl/reviewed.json] [--check]')
   if(output>=0&&!values[output+1]) throw new Error('--out requires a destination path')
   return {
     input:resolve(values[source+1]),

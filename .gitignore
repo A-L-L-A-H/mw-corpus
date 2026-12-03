@@ -9,6 +9,7 @@ packages/*/coverage/
 apps/api/coverage/
 apps/web/coverage/
 .pnpm-store/
+.plan/
 apps/web/public/corpus-db/
 apps/web/public/vendor/
 *.tsbuildinfo

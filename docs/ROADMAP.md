@@ -196,7 +196,7 @@ Create a clean public monorepo and prove the basic serialization/validation loop
 
 ### Delivered
 
-- pnpm workspace and Turborepo baseline;
+- bun workspace and Turborepo baseline;
 - separation of `spec/`, `datasets/`, `packages/`, `apps/`, and `ingestion/`;
 - six core record families;
 - JSON Schema Draft 2020-12 schemas;
@@ -209,7 +209,7 @@ Create a clean public monorepo and prove the basic serialization/validation loop
 ### Gate
 
 ```bash
-pnpm check
+bun run check
 ```
 
 must pass on the repository from a clean checkout.
@@ -764,7 +764,7 @@ All must be disposable:
 
 ```bash
 rm -rf dist
-pnpm build
+bun run build
 ```
 
 must reconstruct them from canonical inputs.

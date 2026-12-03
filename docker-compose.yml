@@ -1,15 +1,76 @@
+name: mw-corpus
+
 services:
   corpus-engine:
-    build: .
-    container_name: moonwitness-corpus-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: moonwitness-corpus-engine:local
     restart: unless-stopped
-    ports:
-      - "3030:3030"
+    stop_grace_period: 20s
+
+    # .env is optional; defaults live in the image and in .env.example.
+    env_file:
+      - path: .env
+        required: false
+
+    # Values are interpolated from the shell or .env, so the published port
+    # always matches the PORT the container actually receives.
     environment:
-      - PORT=3030
-      - NODE_ENV=production
+      HOST: 0.0.0.0
+      PORT: ${PORT:-3030}
+      NODE_ENV: ${NODE_ENV:-production}
+      TZ: ${TZ:-UTC}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      CORPUS_DB_PATH: ${CORPUS_DB_PATH:-/data/corpus.sqlite}
+
+    ports:
+      - "${PORT:-3030}:${PORT:-3030}"
+
+    volumes:
+      - corpus-data:/data
+
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+
+    networks:
+      - corpus-net
+
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:3030/v1/health"]
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:' + (process.env.PORT || 3030) + '/v1/health').then(r=>r.json()).then(j=>process.exit(j.status==='healthy'?0:1)).catch(()=>process.exit(1))"
       interval: 30s
       timeout: 5s
       retries: 3
+      start_period: 60s
+
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.25"
+          memory: 512M
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  corpus-net:
+    driver: bridge
+
+volumes:
+  corpus-data:

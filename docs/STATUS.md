@@ -11,7 +11,7 @@ This file is a concise implementation/release snapshot. `TODO.md` remains the ca
 - Rulesets `25772824` (canonical branches) and `25772825` (immutable `corpus-v*` / `browser-db-*` tags) are active. `canonical-branch-protection` blocks branch deletion and force pushes only; pull requests, approvals and status checks are **not** required, so a direct `git push origin dev` (or `main`) works. Documented in `docs/BRANCHING.md`.
 - All workflows are manual-only (`workflow_dispatch`); there is no push/PR CI, schedule, or Dependabot automation. All `uses:` entries remain pinned to 40-character commit SHAs.
 - TODO ↔ Issues sync is check-only and manual: it never writes or pushes to a protected branch. Drift fails the run with an artifact report.
-- `pnpm research:audit` is a read-only contract audit of TODO markers, research issue metadata, and PR heads. It never mutates issues or data; see `docs/RESEARCH_ISSUE_LIFECYCLE.md`.
+- `bun run research:audit` is a read-only contract audit of TODO markers, research issue metadata, and PR heads. It never mutates issues or data; see `docs/RESEARCH_ISSUE_LIFECYCLE.md`.
 - P8 npm publication is **blocked on owner decisions**; see `docs/P8-RELEASE-DECISION.md`. Issues #92–#96 stay open.
 - P12-006 (Pali↔English Dhammapada alignment) remains `blocked_pending_source_language_rights_audit`. Issue #149 carries a corrected status comment; the earlier "Completed and verified" comment is not supported by the data.
 - The experimental `ui/vercel-observatory` branch was removed; its head is preserved by tag `archive/ui-vercel-observatory-2026-10-24`.
@@ -166,7 +166,7 @@ The corpus is the canonical seed data source for the MoonWitness app (`X:\REPO\m
 ```text
 Traditions with complete baseline data: 12 / 12  (100%)
 Exported Static Seed Bundles:           10 / 10  (100%)
-Corpus to App Seed Path:                pnpm export:app-seeds (dual export to dist/app-seeds and packages/moon-witness/src/seed/data/)
+Corpus to App Seed Path:                bun run export:app-seeds (dual export to dist/app-seeds and packages/moon-witness/src/seed/data/)
 ```
 
 ## Milestone Status & Documentation (2026-08-28)
@@ -178,6 +178,6 @@ docs/APP_INTEGRATION_ADVICE.md    Bugs, fixes, and complete seed specs for 12 re
 docs/SYNC_AND_UPSTREAM_POLICY.md  Immutability philosophy & development sync pipeline
 docs/SUNNAH_API_REQUEST_DRAFT.md  Ready-to-use template for sunnah-com/api GitHub issue
 datasets/EXPANSION_TARGETS.json   15 candidate datasets with sources and rights
-scripts/export-app-seeds.ts       CLI command (pnpm export:app-seeds) exporting 10 JSON bundles
+scripts/export-app-seeds.ts       CLI command (bun run export:app-seeds) exporting 10 JSON bundles
 ```
 

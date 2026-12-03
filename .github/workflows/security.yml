@@ -1,0 +1,129 @@
+name: Security
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
+
+env:
+  BUN_VERSION: '1.4.5'
+  NODE_VERSION: '24'
+  IMAGE_TAG: mw-corpus-ci:${{ github.sha }}
+
+jobs:
+  dependency-audit:
+    name: Dependency vulnerability audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.5'
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Restore Bun install cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock', 'apps/web/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+      - name: Install locked root dependencies
+        run: bun install --frozen-lockfile
+      - name: Audit root dependency graph
+        run: bun audit --audit-level high
+      - name: Install locked web dependencies
+        working-directory: apps/web
+        run: bun install --frozen-lockfile
+      - name: Audit web dependency graph
+        working-directory: apps/web
+        run: bun audit --audit-level high
+
+  secret-scan:
+    name: Repository secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout full history for secret scanning
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Trivy secret scanning is the license-free equivalent of gitleaks here.
+      - name: Scan repository for secrets
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scanners: secret
+          format: table
+          exit-code: '1'
+          hide-progress: 'true'
+
+  container-scan:
+    name: Container image vulnerability scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build image with GitHub Actions cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker buildx build \
+            --load \
+            --cache-from type=gha \
+            --cache-to type=gha,mode=max \
+            --tag "$IMAGE_TAG" \
+            .
+      - name: Scan built image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: ${{ env.IMAGE_TAG }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: 'true'
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+          hide-progress: 'true'
+
+  security-complete:
+    name: Security complete
+    if: always()
+    needs: [dependency-audit, secret-scan, container-scan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every security gate to succeed
+        shell: bash
+        env:
+          DEPS_RESULT: ${{ needs.dependency-audit.result }}
+          SECRETS_RESULT: ${{ needs.secret-scan.result }}
+          IMAGE_RESULT: ${{ needs.container-scan.result }}
+        run: |
+          set -euo pipefail
+          printf 'dependency-audit=%s secret-scan=%s container-scan=%s\n' "$DEPS_RESULT" "$SECRETS_RESULT" "$IMAGE_RESULT"
+          if [ "$DEPS_RESULT" != 'success' ] || [ "$SECRETS_RESULT" != 'success' ] || [ "$IMAGE_RESULT" != 'success' ]; then
+            echo '::error::One or more security gates did not succeed'
+            exit 1
+          fi
+          echo 'All security gates succeeded'

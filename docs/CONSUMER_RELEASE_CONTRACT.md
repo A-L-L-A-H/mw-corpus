@@ -25,8 +25,9 @@ Development integration may pin a specific `dev` commit and verify the generated
 Build and validate locally:
 
 ```bash
-pnpm build:release
-pnpm validate:release
+bun install --frozen-lockfile
+bun run build:release
+bun run validate:release
 ```
 
 The canonical authoring files remain UTF-8 JSON/JSONL validated against JSON Schema 2020-12. Generated SQLite, search indexes, and consumer artifacts are projections/distribution outputs, never the canonical source.
@@ -39,4 +40,4 @@ If a source record disappears from a later release, the consumer must decide its
 
 ## GitHub distribution
 
-The existing manual release workflow uploads the generated release bundle and can create a GitHub Release only when explicitly requested. It does not publish every `dev` push as production.
+The protected `.github/workflows/release.yml` publishes a GitHub Release only after exact-head CI and deterministic release gates pass. It never publishes every `dev` push as production. GHCR images use immutable version and SHA tags; `latest` follows only stable SemVer releases. Browser database candidates are verified and uploaded as artifacts by a separate read-only workflow.

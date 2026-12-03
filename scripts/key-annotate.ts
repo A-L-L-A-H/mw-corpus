@@ -15,9 +15,9 @@ import {
 function usage(): never {
   throw new Error([
     'Usage:',
-    '  pnpm exec tsx scripts/key-annotate.ts --ledger <dist/annotations/ledger.jsonl> --record <submission.json>',
-    '  pnpm exec tsx scripts/key-annotate.ts --ledger <dist/annotations/ledger.jsonl> --passage <mw:passage:...>',
-    '  pnpm exec tsx scripts/key-annotate.ts --ledger <dist/annotations/ledger.jsonl> --check'
+    '  bun run keys:annotate --ledger <dist/annotations/ledger.jsonl> --record <submission.json>',
+    '  bun run keys:annotate --ledger <dist/annotations/ledger.jsonl> --passage <mw:passage:...>',
+    '  bun run keys:annotate --ledger <dist/annotations/ledger.jsonl> --check'
   ].join('\n'))
 }
 

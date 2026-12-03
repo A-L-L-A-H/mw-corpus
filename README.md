@@ -236,7 +236,7 @@ The technical implementation retains the internal name **MoonWitness Corpus Engi
 
 ```text
 TypeScript
-pnpm + Turborepo
+bun + Turborepo
 canonical JSON / JSONL
 deterministic ingestion recipes
 generated SQLite + FTS5
@@ -250,17 +250,19 @@ Runtime databases, FTS indexes, caches, and search artifacts must remain rebuild
 ## Quick start
 
 ```bash
-pnpm install
-pnpm check
+bun install
+bun run check
 
 # Development: API on http://localhost:4310 and web on http://localhost:5174
-pnpm dev
+bun run dev
 
 # API only
-pnpm serve
+bun run serve
 ```
 
-The API reads `dist/corpus.sqlite` by default. Set `CORPUS_DB_PATH` to point at a different database file. The web app is a separate npm project, so run `npm install --prefix apps/web` once before `pnpm dev`.
+The API reads `dist/corpus.sqlite` by default. Set `CORPUS_DB_PATH` to point at a different database file. The web app is a separate bun project, so run `cd apps/web && bun install --frozen-lockfile` once before `bun run dev`.
+
+For containers, CI, and releases see [docs/DOCKER.md](docs/DOCKER.md), [docs/CI-CD.md](docs/CI-CD.md), [docs/RELEASES.md](docs/RELEASES.md), and [docs/CORPUS_RELEASE_SAFETY_GATE.md](docs/CORPUS_RELEASE_SAFETY_GATE.md).
 
 Useful endpoints:
 
@@ -279,18 +281,18 @@ GET /v1/compare?theme=...
 Use the CLI:
 
 ```bash
-pnpm cli read bhagavad-gita 2:47
-pnpm cli read hadith-nawawi 1
-pnpm cli read kojiki 1:1
-pnpm cli search "keadilan"
+bun run cli read bhagavad-gita 2:47
+bun run cli read hadith-nawawi 1
+bun run cli read kojiki 1:1
+bun run cli search "keadilan"
 ```
 
 ## Reproducible ingestion
 
 ```bash
-pnpm upstream:audit
-pnpm sync:all
-pnpm check
+bun run upstream:audit
+bun run sync:all
+bun run check
 ```
 
 ```text

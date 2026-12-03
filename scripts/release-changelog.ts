@@ -74,7 +74,7 @@ export async function renderReleaseChangelog(root = process.cwd()): Promise<Rele
   const lines = [
     '# Changelog',
     '',
-    'Generated from `release/changes/` by `pnpm release:changelog`. Package versions remain owned',
+    'Generated from `release/changes/` by `bun run release:changelog`. Package versions remain owned',
     'by package manifests and dataset versions by dataset manifests; this file records aggregate',
     'corpus release change plans.',
     '',
