@@ -1,6 +1,7 @@
 import { scoreDirection, type FrameDirectionInput } from './index.js'
 import { validateResearchFrame, type ResearchFrame, type ReviewStatus } from './analysis.js'
 import { DIRECTION_VALUES, INTENSITY_VALUES, RELATION_VOCABULARY, REVIEW_STATUS_VALUES } from './vocabulary.js'
+import { validateClaimedReviewStatus, type ReviewEvent } from './review-workflow.js'
 
 export const P18_KEY_CANDIDATES = [
   'mercy','compassion','forgiveness','comfort','justice','truth','accountability','restoration',
@@ -91,6 +92,25 @@ export function validateKeyAssessment(record: FramedKeyAssessment): string[] {
   return errors
 }
 
+/**
+ * P18-017 completion: chain-authoritative key assessment validation. When a
+ * review history is supplied, the claimed reviewStatus is honoured only if the
+ * recorded chain actually reaches it — an edited field cannot fake a review.
+ * An empty history is still a supplied history: the chain reaches only 'draft',
+ * so a non-draft claim is refused. Only an absent history falls back to the
+ * base shape rules, and this never loosens validateKeyAssessment.
+ */
+export function validateKeyAssessmentAuthoritative(
+  record: FramedKeyAssessment,
+  reviewEvents?: readonly ReviewEvent[]
+): string[] {
+  const errors = validateKeyAssessment(record)
+  if (record.reviewStatus !== 'draft' && reviewEvents !== undefined) {
+    errors.push(...validateClaimedReviewStatus(record.reviewStatus, reviewEvents))
+  }
+  return errors
+}
+
 /** Every message is a derived editorial object with explicit text boundary. */
 export function validateKeyMessage(message: KeyMessage, keys: readonly FramedKeyAssessment[]): string[] {
   const errors = validateResearchFrame(message.frame)
@@ -123,6 +143,25 @@ export function validateKeyMessage(message: KeyMessage, keys: readonly FramedKey
   })
   if (message.reviewStatus === 'reviewed' && (!string(message.reviewer) || !message.evidenceIds?.length ||
     (message.sourceKeyAssessmentIds || []).some(id=>index.get(id)?.reviewStatus!=='reviewed'))) errors.push('reviewed message needs reviewed keys, evidence and reviewer')
+  return errors
+}
+
+/**
+ * P18-017 completion: chain-authoritative message validation. Extends
+ * validateKeyMessage with an optional review history gate. The message's
+ * claimed reviewStatus must be reachable through the audit chain; an empty
+ * or broken history means the claim is not honoured. Only an absent history
+ * falls back to the base shape rules.
+ */
+export function validateKeyMessageAuthoritative(
+  message: KeyMessage,
+  keys: readonly FramedKeyAssessment[],
+  reviewEvents?: readonly ReviewEvent[]
+): string[] {
+  const errors = validateKeyMessage(message, keys)
+  if (message.reviewStatus !== 'draft' && reviewEvents !== undefined) {
+    errors.push(...validateClaimedReviewStatus(message.reviewStatus, reviewEvents))
+  }
   return errors
 }
 
