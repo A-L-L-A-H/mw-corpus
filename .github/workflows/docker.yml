@@ -78,13 +78,14 @@ jobs:
 
           healthy=0
           for attempt in {1..60}; do
-            status="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$CONTAINER_NAME")"
-            if [ "$status" = 'healthy' ]; then
+            if curl --fail --silent --show-error --max-time 5 \
+              "http://127.0.0.1:${HOST_PORT}/v1/health" > artifacts/container-health.json 2>/dev/null &&
+              grep -q '"status":"healthy"' artifacts/container-health.json; then
               healthy=1
               break
             fi
-            if [ "$status" = 'unhealthy' ]; then
-              echo '::error::Container healthcheck reported unhealthy'
+            if ! docker ps --quiet --filter "id=$(cat artifacts/container-id.txt)" | grep -q .; then
+              echo '::error::Container exited before becoming healthy'
               docker logs "$CONTAINER_NAME" || true
               exit 1
             fi

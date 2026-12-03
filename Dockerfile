@@ -51,6 +51,9 @@ FROM oven/bun:1.4.5-alpine AS runtime
 
 WORKDIR /app
 
+# Patch Alpine base packages so the runtime image does not ship known HIGH CVEs.
+RUN apk upgrade --no-cache
+
 ENV NODE_ENV=production \
     PORT=3030 \
     HOST=0.0.0.0 \
