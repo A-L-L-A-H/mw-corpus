@@ -19,8 +19,6 @@ node_modules/
 .pnpm-store/
 pnpm-lock.yaml
 pnpm-workspace.yaml
-apps/web/
-apps/web/**
 *.bunx
 
 # Build/test output. The SQLite DB is rebuilt inside the image.

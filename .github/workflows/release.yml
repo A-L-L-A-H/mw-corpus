@@ -367,7 +367,7 @@ jobs:
             echo "$REPOSITORY:latest"
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
-      - name: Build and push image
+      - name: Build and push API image
         id: build
         uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6.15.0
         with:
@@ -377,8 +377,36 @@ jobs:
           provenance: mode=max
           sbom: true
           tags: ${{ steps.image.outputs.tags }}
-          cache-from: type=gha,scope=mw-corpus-release
-          cache-to: type=gha,mode=max,scope=mw-corpus-release
+          cache-from: type=gha,scope=mw-corpus-release-api
+          cache-to: type=gha,mode=max,scope=mw-corpus-release-api
+      - name: Resolve web image tags
+        id: web-image
+        shell: bash
+        env:
+          VERSION: ${{ needs.preflight.outputs.version }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+          COMMIT: ${{ needs.preflight.outputs.commit }}
+          REPOSITORY: ${{ needs.preflight.outputs.image_repository }}
+        run: |
+          set -euo pipefail
+          {
+            echo "tags<<EOF"
+            echo "$REPOSITORY-web:$TAG"
+            echo "$REPOSITORY-web:sha-$COMMIT"
+            echo "$REPOSITORY-web:latest"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - name: Build and push Web image
+        uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6.15.0
+        with:
+          context: .
+          file: ./apps/web/Dockerfile
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: ${{ steps.web-image.outputs.tags }}
+          cache-from: type=gha,scope=mw-corpus-release-web
+          cache-to: type=gha,mode=max,scope=mw-corpus-release-web
 
   # RELEASE. GitHub release with immutable assets only after tag and image exist.
   github-release:
@@ -534,21 +562,23 @@ jobs:
           install -m 600 /dev/null ~/.ssh/known_hosts
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           IMAGE_REF="$IMAGE_REPOSITORY:$IMAGE_TAG"
+          WEB_IMAGE_REF="$IMAGE_REPOSITORY-web:$IMAGE_TAG"
           ssh -i ~/.ssh/mw_corpus_deploy \
             -o IdentitiesOnly=yes \
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             "$DEPLOY_USER@$DEPLOY_HOST" \
-            bash -s -- "$DEPLOY_APP_DIR" "$IMAGE_REF" <<'REMOTE'
+            bash -s -- "$DEPLOY_APP_DIR" "$IMAGE_REF" "$WEB_IMAGE_REF" <<'REMOTE'
           set -euo pipefail
           APP_DIR="$1"
           IMAGE_REF="$2"
+          WEB_IMAGE_REF="$3"
           cd "$APP_DIR"
           test -f docker-compose.yml
-          printf 'services:\n  corpus-engine:\n    image: %s\n' "$IMAGE_REF" > .mw-corpus-release.override.yml
-          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml pull corpus-engine
-          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml up -d --no-build --remove-orphans corpus-engine
-          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml ps corpus-engine
+          printf 'services:\n  corpus-engine:\n    image: %s\n  corpus-web:\n    image: %s\n' "$IMAGE_REF" "$WEB_IMAGE_REF" > .mw-corpus-release.override.yml
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml pull corpus-engine corpus-web
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml up -d --no-build --remove-orphans corpus-engine corpus-web
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml ps corpus-engine corpus-web
           REMOTE
 
   # HEALTHCHECK. Production smoke test from outside the deployed host.
@@ -622,21 +652,23 @@ jobs:
           install -m 600 /dev/null ~/.ssh/known_hosts
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           IMAGE_REF="$IMAGE_REPOSITORY:$PREVIOUS_TAG"
+          WEB_IMAGE_REF="$IMAGE_REPOSITORY-web:$PREVIOUS_TAG"
           ssh -i ~/.ssh/mw_corpus_rollback \
             -o IdentitiesOnly=yes \
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             "$DEPLOY_USER@$DEPLOY_HOST" \
-            bash -s -- "$DEPLOY_APP_DIR" "$IMAGE_REF" <<'REMOTE'
+            bash -s -- "$DEPLOY_APP_DIR" "$IMAGE_REF" "$WEB_IMAGE_REF" <<'REMOTE'
           set -euo pipefail
           APP_DIR="$1"
           IMAGE_REF="$2"
+          WEB_IMAGE_REF="$3"
           cd "$APP_DIR"
           test -f docker-compose.yml
-          printf 'services:\n  corpus-engine:\n    image: %s\n' "$IMAGE_REF" > .mw-corpus-release.override.yml
-          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml pull corpus-engine
-          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml up -d --no-build --remove-orphans corpus-engine
-          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml ps corpus-engine
+          printf 'services:\n  corpus-engine:\n    image: %s\n  corpus-web:\n    image: %s\n' "$IMAGE_REF" "$WEB_IMAGE_REF" > .mw-corpus-release.override.yml
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml pull corpus-engine corpus-web
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml up -d --no-build --remove-orphans corpus-engine corpus-web
+          docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml ps corpus-engine corpus-web
           REMOTE
           BASE="${HEALTHCHECK_URL%/}"
           ready=0
