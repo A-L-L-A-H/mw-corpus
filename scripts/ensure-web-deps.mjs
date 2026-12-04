@@ -22,7 +22,7 @@ function problems() {
     found.push('apps/web/bun.lock is absent, so the frozen web install has no lockfile')
   if (!existsSync(join(webDir, 'node_modules', 'next', 'package.json')))
     found.push('node_modules/next/package.json is absent, so the next binary does not exist')
-  else if (!['next', 'next.cmd'].some(shim => existsSync(join(webDir, 'node_modules', '.bin', shim))))
+  else if (!['next', 'next.cmd', 'next.exe', 'next.bunx'].some(shim => existsSync(join(webDir, 'node_modules', '.bin', shim))))
     found.push('node_modules/.bin/next is absent, so the shell cannot find the next command')
   return found
 }
