@@ -561,21 +561,21 @@ jobs:
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/mw_corpus_deploy
           install -m 600 /dev/null ~/.ssh/known_hosts
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          IMAGE_REF="$IMAGE_REPOSITORY:$IMAGE_TAG"
+          API_IMAGE_REF="$IMAGE_REPOSITORY:$IMAGE_TAG"
           WEB_IMAGE_REF="$IMAGE_REPOSITORY-web:$IMAGE_TAG"
           ssh -i ~/.ssh/mw_corpus_deploy \
             -o IdentitiesOnly=yes \
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             "$DEPLOY_USER@$DEPLOY_HOST" \
-            bash -s -- "$DEPLOY_APP_DIR" "$IMAGE_REF" "$WEB_IMAGE_REF" <<'REMOTE'
+            bash -s -- "$DEPLOY_APP_DIR" "$API_IMAGE_REF" "$WEB_IMAGE_REF" <<'REMOTE'
           set -euo pipefail
           APP_DIR="$1"
-          IMAGE_REF="$2"
+          API_IMAGE_REF="$2"
           WEB_IMAGE_REF="$3"
           cd "$APP_DIR"
           test -f docker-compose.yml
-          printf 'services:\n  corpus-engine:\n    image: %s\n  corpus-web:\n    image: %s\n' "$IMAGE_REF" "$WEB_IMAGE_REF" > .mw-corpus-release.override.yml
+          printf 'services:\n  corpus-engine:\n    image: %s\n  corpus-web:\n    image: %s\n' "$API_IMAGE_REF" "$WEB_IMAGE_REF" > .mw-corpus-release.override.yml
           docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml pull corpus-engine corpus-web
           docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml up -d --no-build --remove-orphans corpus-engine corpus-web
           docker compose -f docker-compose.yml -f .mw-corpus-release.override.yml ps corpus-engine corpus-web

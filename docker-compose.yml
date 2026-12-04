@@ -27,6 +27,9 @@ services:
     ports:
       - "${PORT:-3030}:${PORT:-3030}"
 
+    expose:
+      - "${PORT:-3030}"
+
     volumes:
       - corpus-data:/data
 
@@ -93,6 +96,9 @@ services:
 
     ports:
       - "${WEB_PORT:-5174}:${WEB_PORT:-5174}"
+
+    expose:
+      - "${WEB_PORT:-5174}"
 
     tmpfs:
       - /tmp:size=32m,mode=1777
