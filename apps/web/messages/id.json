@@ -1,0 +1,318 @@
+{
+  "common": {
+    "discover": "Temukan",
+    "connect": "Hubungkan",
+    "explore": "Jelajahi",
+    "learn": "Pelajari",
+    "research": "Penelitian",
+    "methodology": "Metodologi",
+    "repository": "Repositori",
+    "search": "Cari korpus...",
+    "searchAria": "Cari korpus",
+    "openSearch": "Buka pencarian",
+    "closeSearch": "Tutup pencarian",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "lightTheme": "Beralih ke tema terang",
+    "darkTheme": "Beralih ke tema gelap",
+    "searchResults": "Hasil pencarian",
+    "foundResults": "Ditemukan {count} hasil untuk \"{query}\"",
+    "noResults": "Tidak ada hasil ditemukan",
+    "viewAllResults": "Lihat semua hasil di Jelajahi",
+    "clearSearch": "Bersihkan pencarian",
+    "pressCmdK": "Tekan {kbd} untuk fokus pencarian · Hasil dibuka di Jelajahi",
+    "enter": "Masuk",
+    "open": "Buka",
+    "browse": "Telusuri",
+    "start": "Mulai",
+    "relationSurface": "Permukaan relasi {n}",
+    "relationSurfaceDesc": "Placeholder untuk permukaan koneksi yang berubah ke tepi korpus nyata hanya saat relasi yang didukung peninjau ada untuk catatan yang dipilih.",
+    "guidedPath": "Jalur terpandu {n}",
+    "guidedPathDesc": "Eksplorasi terstruktur dari sebuah tradisi dengan jejak bukti, bacaan varian, dan pelacakan provenansi melalui korpus kanonik.",
+    "language": "Bahasa"
+  },
+  "nav": {
+    "moonwitness": "MoonWitness",
+    "tagline": "Jejak teks",
+    "console": "Konsol",
+    "discover": "Temukan",
+    "connect": "Hubungkan",
+    "explore": "Jelajahi",
+    "learn": "Pelajari",
+    "research": "Penelitian",
+    "methodology": "Metodologi",
+    "repository": "Repositori"
+  },
+  "home": {
+    "badge": "Atlas Pengetahuan Hidup · v0.1",
+    "thesis": "Jejak teks. Jaga perbedaan.",
+    "subtitle": "Periksa saksi. Kutipan tanpa edisinya hanya kenangan; MoonWitness menjaga jalur dari teks sumber ke klaim agar dapat diperiksa.",
+    "traceChain": {
+      "label": "Jalur dari sumber ke provenansi",
+      "steps": [
+        {
+          "label": "Sumber",
+          "note": "artefak tertanam"
+        },
+        {
+          "label": "Edisi",
+          "note": "ekspresi tepat"
+        },
+        {
+          "label": "Bagian",
+          "note": "ID kanonik"
+        },
+        {
+          "label": "Asersi",
+          "note": "klaim terbatas"
+        },
+        {
+          "label": "Bukti",
+          "note": "catatan pendukung"
+        },
+        {
+          "label": "Provenansi",
+          "note": "jalur terlacak"
+        }
+      ]
+    },
+    "searchPlaceholder": "Cari karya, bagian, atau konsep di seluruh tradisi…",
+    "entryPoints": {
+      "connect": {
+        "name": "Hubungkan",
+        "description": "Ikuti hubungan dan selarasan tekstual. Setiap koneksi mempertahankan buktinya dan identitas sumbernya sendiri."
+      },
+      "explore": {
+        "name": "Jelajahi",
+        "description": "Temukan bagian dalam edisinya. Baca teks, hak-haknya, dan ID kanonik yang mengidentifikasikannya."
+      },
+      "learn": {
+        "name": "Pelajari",
+        "description": "Gunakan jalur terpandu untuk membandingkan tradisi tanpa mengurung perbedaan mereka menjadi satu putusan."
+      }
+    },
+    "statistics": {
+      "title": "Korpus Sekilas",
+      "totalRecords": "Total Catatan",
+      "canonicalWorks": "Karya Kanonik",
+      "activeTraditions": "Tradisi Aktif",
+      "datasets": "Dataset",
+      "passages": "Bagian",
+      "relations": "Relasi"
+    },
+    "featuredPaths": {
+      "kicker": "Eksplorasi Terpandu",
+      "title": "Mulai perjalanan Anda melalui tradisi tekstual",
+      "subtitle": "Setiap jalur menghubungkan Anda ke koleksi korpus nyata dengan teks sumber, terjemahan, dan bukti tekstual.",
+      "paths": [
+        {
+          "id": "quran",
+          "title": "Al-Qur'an & Terjemahan",
+          "description": "Jelajahi teks Al-Qur'an di banyak terjemahan dan resensi dengan bukti tekstual.",
+          "tradition": "islam"
+        },
+        {
+          "id": "bible",
+          "title": "Alkitab & Saksi Tekstual",
+          "description": "Bandingkan manuskrip alkitabiah, terjemahan, dan varian tekstual lintas tradisi.",
+          "tradition": "kristen"
+        },
+        {
+          "id": "hadith",
+          "title": "Kumpulan Hadits",
+          "description": "Telusuri hadits yang disahkan dengan sanad dan bacaan varian.",
+          "tradition": "islam"
+        },
+        {
+          "id": "buddhist",
+          "title": "Sutta Buddha",
+          "description": "Baca wacana Buddha awal dalam Pali dengan terjemahan paralel dan komentar.",
+          "tradition": "buddha"
+        },
+        {
+          "id": "hindu",
+          "title": "Karya Filsafat Hindu",
+          "description": "Jelajahi Upanishad, Bhagavad Gita, dan teks dasar lain dengan edisi kritis.",
+          "tradition": "hindu"
+        },
+        {
+          "id": "daoist",
+          "title": "Klasik Dao & Konfusius",
+          "description": "Pelajari Daodejing, Zhuangzi, dan Analects Konfusius dengan varian tekstual.",
+          "tradition": "dao"
+        }
+      ]
+    },
+    "traditions": {
+      "kicker": "Tradisi dalam Korpus",
+      "title": "Tradisi tekstual dengan catatan kanonik",
+      "records": "catatan",
+      "datasets": "dataset",
+      "explore": "Jelajahi",
+      "multipleLanguages": "Banyak bahasa"
+    },
+    "works": {
+      "kicker": "Karya Baru Ditambahkan",
+      "title": "Karya kanonik tersedia",
+      "browseAll": "Telusuri semua karya",
+      "open": "Buka",
+      "placeholder": "Catatan karya tekstual kanonik.",
+      "dataset": "Korpus MoonWitness"
+    },
+    "principles": {
+      "kicker": "Prinsip Dasar",
+      "title": "Yang tetap terpisah di MoonWitness",
+      "subtitle": "Tidak ada skor global yang dihitung dan tidak ada peringkat tradisi yang diterbitkan. Teks, klaim, interpretasi dan putusan tetap berbeda.",
+      "items": [
+        {
+          "term": "Teks",
+          "detail": "Apa yang dikatakan saksi sebenarnya, di bawah lisensinya sendiri"
+        },
+        {
+          "term": "Klaim",
+          "detail": "Apa yang diklaim analisis, dengan metode dan bukti"
+        },
+        {
+          "term": "Interpretasi",
+          "detail": "Apa yang dibaca kerangka ke dalamnya — bernama, terbatas, tidak pernah universal"
+        },
+        {
+          "term": "Putusan",
+          "detail": "Apa yang tidak diterbitkan permukaan ini: tidak ada skor, peringkat, atau verdik"
+        }
+      ],
+      "console": "Buka konsol",
+      "keyWitness": "Lihat kartu saksi kunci"
+    },
+    "cta": {
+      "title": "Mulai dari sumber",
+      "subtitle": "Ikuti hubungan ke buktinya, buka bagian dalam edisinya, atau pelajari metode di balik korpus. Baca, jejak, lalu sitasi.",
+      "connect": "Masuk Hubungkan",
+      "explore": "Telusuri Koleksi",
+      "learn": "Mulai Belajar"
+    },
+    "footer": {
+      "tagline": "Jejak teks",
+      "discover": "Temukan",
+      "connect": "Hubungkan",
+      "explore": "Jelajahi",
+      "learn": "Pelajari",
+      "research": "Penelitian",
+      "console": "Konsol",
+      "repository": "Repositori",
+      "description": "MoonWitness mempertahankan identitas TEKS kanonik dan provenansi. Interpretasi, klaim peristiwa, identitas orang dan kesimpulan hukum tetap di aliran hilir. Setiap sumber memiliki identitas. Setiap hubungan memiliki bukti. Setiap penemuan memiliki jejak."
+    }
+  },
+  "connect": {
+    "kicker": "Empat permukaan",
+    "title": "Cara menjejak teks",
+    "subtitle": "Setiap permukaan menjawab pertanyaan berbeda. Mereka berbagi rantai sumber-ke-klaim yang sama.",
+    "surfaces": {
+      "traditionAtlas": {
+        "name": "Atlas tradisi",
+        "description": "Buka tradisi. Temukan karya, edisi, dan bagian-bagiannya — masing-masing dengan ID kanonik dan sumber tertanam."
+      },
+      "textualAlignments": {
+        "name": "Selarasan tekstual",
+        "description": "Bandingkan saksi paralel di banyak edisi dan terjemahan. Identitas tetap terpisah; relasinya eksplisit."
+      },
+      "evidenceTrail": {
+        "name": "Jejak bukti",
+        "description": "Ikuti asersi kembali ke bagian, edisi, artefak, dan provenansinya. Setiap langkah dapat diperiksa."
+      },
+      "researchViewer": {
+        "name": "Penampil penelitian",
+        "description": "Tampilan metode SRGBL v8 — sumber & makna, realitas, tata kelola, keberadaan, cahaya — dengan gerbang hak di setiap tahap."
+      }
+    },
+    "relationSurfaces": "Permukaan relasi"
+  },
+  "learn": {
+    "kickerTradition": "Per tradisi",
+    "titleTradition": "Jelajahi tradisi",
+    "subtitleTradition": "Setiap entri membuka penjelajah yang difilter ke tradisi tersebut. Bagian mempertahankan edisinya, hak-hak, dan ID kanonik.",
+    "guidedPaths": {
+      "islam": {
+        "title": "Tradisi Islam",
+        "description": "Al-Qur'an di banyak terjemahan, kumpulan hadits, dan karya tafsir — setiap bagian dengan edisi, hak, dan ID kanoniknya."
+      },
+      "christianity": {
+        "title": "Tradisi Kristen",
+        "description": "Manuskrip alkitabiah, terjemahan, dan varian tekstual dengan analisis terbatas. Identitas dan terjemahan tetap terpisah."
+      },
+      "buddhism": {
+        "title": "Tradisi Buddha",
+        "description": "Wacana Buddha awal dalam Pali dengan terjemahan paralel dan komentar. Metadata sumber tepat di setiap bagian."
+      },
+      "hinduism": {
+        "title": "Tradisi Hindu",
+        "description": "Upanishad, Bhagavad Gita, dan teks dasar dengan edisi kritis dan bacaan varian."
+      },
+      "daoism": {
+        "title": "Klasik Dao & Konfusius",
+        "description": "Daodejing, Zhuangzi, dan Analects Konfusius dengan varian tekstual lintas edisi."
+      },
+      "judaism": {
+        "title": "Tradisi Yahudi",
+        "description": "Tanakh (WLC), Mishnah, dan Mazmur dengan teks Ibrani tepat, edisi, dan provenansi."
+      }
+    },
+    "kickerCross": "Lintas tradisi",
+    "titleCross": "Alat penelitian",
+    "subtitleCross": "Permukaan ini bekerja lintas tradisi. Mereka mempertahankan rantai sumber-ke-klaim yang sama.",
+    "crossTools": {
+      "keyWitness": {
+        "title": "Kartu Saksi Kunci",
+        "description": "Untuk bagian tertentu, lihat asersi bersumber, buktinya, dan pesan turunan — tidak pernah verdik universal."
+      },
+      "srgbl": {
+        "title": "Penampil penelitian SRGBL",
+        "description": "Metode lima tahap: Sumber & Makna → Realitas → Tata Kelola → Keberadaan → Cahaya. Digerbang hak di setiap tahap."
+      }
+    },
+    "placeholderPaths": "Jalur terpandu placeholder"
+  },
+  "methodology": {
+    "kicker": "Kontrak aturan semantik",
+    "title": "Apa yang antarmuka tidak boleh mengurung",
+    "subtitle": "Setiap aturan menamai perbedaan yang dijaga korpus dan produk menolak untuk meratakan.",
+    "loading": "Memuat aturan semantik",
+    "principlesKicker": "Prinsip operasi",
+    "principles": [
+      {
+        "term": "Teks bersifat kanonik",
+        "detail": "Teks sumber tepat, edisi, artefak, dan provenansi tetap dimiliki korpus. Analisis hilir tidak pernah menimpa mereka."
+      },
+      {
+        "term": "Klaim tetap terbatas",
+        "detail": "Asersi membawa kelas, cakupan, bukti, dan status tinjauannya. Ia tidak pernah dipromosikan menjadi fakta universal."
+      },
+      {
+        "term": "Yang hilang tetap hilang",
+        "detail": "Nilai yang tidak tersedia atau tidak terindeks tetap UNKNOWN. Antarmuka tidak pernah mensintesis fakta negatif untuk mengisi kesenjangan."
+      },
+      {
+        "term": "Kemiripan bukan identitas",
+        "detail": "Selarasan dapat menciptakan relasi terbatas atau kandidat tinjauan. Ia tidak pernah menetapkan kesetaraan kanonik sendiri."
+      },
+      {
+        "term": "Provenansi wajib",
+        "detail": "Sumber tertanam, revisi, checksum, hak, dan aktivitas akuisisi tetap dapat diperiksa di mana pun disediakan."
+      },
+      {
+        "term": "Tidak ada skor global",
+        "detail": "MoonWitness tidak menerbitkan peringkat lintas tradisi, verdik, atau papan peringkat. Keputusan peninjau tetap milik manusia."
+      }
+    ],
+    "sourceOfTruth": {
+      "badge": "Sumber kebenaran",
+      "description": "Kontrak penuh, silang referensi sumber, dan gerbang rilis ada di repositori di bawah docs/ dan release/. Halaman ini meringkas jaminan yang terlihat pengguna saja — ia tidak menggantikan mereka."
+    }
+  },
+  "layout": {
+    "title": "Korpus MoonWitness — Jejak teks",
+    "description": "Jejak kutipan ke sumber, edisi, bagian, asersi, bukti dan provenansi lintas tradisi tekstual. MoonWitness menjaga perbedaan antara teks dan klaim.",
+    "ogTitle": "Korpus MoonWitness — Jejak teks",
+    "ogDescription": "Setiap sumber memiliki identitas. Setiap klaim memiliki bukti. Setiap perbedaan dijaga."
+  }
+}

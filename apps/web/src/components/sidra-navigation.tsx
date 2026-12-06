@@ -18,28 +18,13 @@ import { Button } from "@moonwitness/ui/components/button";
 import { Input } from "@moonwitness/ui/components/input";
 import { useTheme } from "@moonwitness/ui/themes";
 import { cn } from "@/lib/utils";
-
-const navigation = [
-  { name: "Discover", href: "/", icon: HomeIcon },
-  { name: "Connect", href: "/connect", icon: WorkflowIcon },
-  { name: "Explore", href: "/explorer", icon: BookOpenIcon },
-  { name: "Learn", href: "/learn", icon: SparkleIcon },
-] as const;
-
-interface SecondaryNavItem {
-  name: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string; size?: number; "aria-hidden"?: boolean }>;
-  external?: boolean;
-}
-
-const secondaryNavigation: SecondaryNavItem[] = [
-  { name: "Research", href: "/research", icon: BookOpenIcon },
-  { name: "Methodology", href: "/methodology", icon: SettingsIcon },
-  { name: "Repository", href: "https://github.com/A-L-L-A-H/mw-corpus", icon: ExternalLinkIcon, external: true },
-];
+import { useTranslations } from "@/components/use-translations";
+import { useLocale, locales, type Locale } from "@/components/locale-provider";
 
 export function SidraNavigation() {
+  const t = useTranslations("nav");
+  const common = useTranslations("common");
+  const { locale, setLocale } = useLocale();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -47,6 +32,26 @@ export function SidraNavigation() {
   const [scrolled, setScrolled] = useState(false);
   const { mode, toggleDark } = useTheme();
   const dark = mode === "dark";
+
+  const navigation = [
+    { name: t("discover"), href: "/", icon: HomeIcon },
+    { name: t("connect"), href: "/connect", icon: WorkflowIcon },
+    { name: t("explore"), href: "/explorer", icon: BookOpenIcon },
+    { name: t("learn"), href: "/learn", icon: SparkleIcon },
+  ] as const;
+
+  interface SecondaryNavItem {
+    name: string;
+    href: string;
+    icon: React.ComponentType<{ className?: string; size?: number; "aria-hidden"?: boolean }>;
+    external?: boolean;
+  }
+
+  const secondaryNavigation: SecondaryNavItem[] = [
+    { name: t("research"), href: "/research", icon: BookOpenIcon },
+    { name: t("methodology"), href: "/methodology", icon: SettingsIcon },
+    { name: t("repository"), href: "https://github.com/A-L-L-A-H/mw-corpus", icon: ExternalLinkIcon, external: true },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -84,15 +89,15 @@ export function SidraNavigation() {
             <Link
               href="/"
               className="flex items-center gap-3 shrink-0"
-              aria-label="MoonWitness Corpus — trace the text"
+              aria-label={t("moonwitness") + " — " + t("tagline")}
             >
               <span className="grid size-9 place-items-center rounded-sm border border-border/80 font-mono text-[11px] tracking-[0.2em] text-primary">
                 MW
               </span>
               <span className="hidden sm:block space-y-0.5">
-                <span className="block text-sm font-medium text-foreground">MoonWitness</span>
+                <span className="block text-sm font-medium text-foreground">{t("moonwitness")}</span>
                 <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                  Trace the text
+                  {t("tagline")}
                 </span>
               </span>
             </Link>
@@ -129,22 +134,36 @@ export function SidraNavigation() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search corpus…"
+                  placeholder={common("search")}
                   size="sm"
                   className="w-64 pl-9 sm:w-80"
-                  aria-label="Search corpus"
+                  aria-label={common("searchAria")}
                   autoComplete="off"
                 />
               </form>
             </div>
 
             <div className="flex items-center gap-2">
+              <label className="sr-only" htmlFor="mw-locale-switcher">{common("language")}</label>
+              <select
+                id="mw-locale-switcher"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                className="h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground"
+                aria-label={common("language")}
+              >
+                {locales.map((code) => (
+                  <option key={code} value={code}>
+                    {code === "en" ? "English" : "Bahasa Indonesia"}
+                  </option>
+                ))}
+              </select>
               <Button
                 type="button"
                 variant="outline"
                 size="icon"
                 onClick={toggleDark}
-                aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+                aria-label={dark ? common("lightTheme") : common("darkTheme")}
               >
                 {dark ? <MoonIcon className="size-4" /> : <SunIcon className="size-4" />}
               </Button>
@@ -154,7 +173,7 @@ export function SidraNavigation() {
                 size="icon"
                 className="md:hidden"
                 onClick={() => setSearchOpen(true)}
-                aria-label="Open search"
+                aria-label={common("openSearch")}
               >
                 <SearchIcon className="size-5" />
               </Button>
@@ -164,7 +183,7 @@ export function SidraNavigation() {
                 size="icon"
                 className="md:hidden"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-label={mobileMenuOpen ? common("closeMenu") : common("openMenu")}
                 aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
@@ -185,10 +204,10 @@ export function SidraNavigation() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search corpus…"
+                  placeholder={common("search")}
                   size="sm"
                   className="w-full pl-9"
-                  aria-label="Search corpus"
+                  aria-label={common("searchAria")}
                   autoComplete="off"
                 />
               </form>
@@ -227,6 +246,20 @@ export function SidraNavigation() {
                     {item.name}
                   </a>
                 ))}
+                <label className="sr-only" htmlFor="mw-locale-switcher-mobile">{common("language")}</label>
+                <select
+                  id="mw-locale-switcher-mobile"
+                  value={locale}
+                  onChange={(e) => setLocale(e.target.value as Locale)}
+                  className="mt-2 w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm text-foreground"
+                  aria-label={common("language")}
+                >
+                  {locales.map((code) => (
+                    <option key={code} value={code}>
+                      {code === "en" ? "English" : "Bahasa Indonesia"}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
           </div>
@@ -237,7 +270,7 @@ export function SidraNavigation() {
             className="fixed inset-0 z-50 flex items-start justify-center pt-20 bg-background/95 backdrop-blur-sm animate-in fade-in md:hidden"
             role="dialog"
             aria-modal="true"
-            aria-label="Search"
+            aria-label={common("searchAria")}
           >
             <div className="w-full max-w-md mx-4 animate-in slide-in-from-bottom">
               <form onSubmit={handleSearch} className="relative">
@@ -249,10 +282,10 @@ export function SidraNavigation() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search corpus…"
+                  placeholder={common("search")}
                   size="lg"
                   className="w-full pl-12 pr-12"
-                  aria-label="Search corpus"
+                  aria-label={common("searchAria")}
                   autoComplete="off"
                   autoFocus
                 />
@@ -262,7 +295,7 @@ export function SidraNavigation() {
                   size="icon"
                   onClick={() => setSearchOpen(false)}
                   className="absolute right-3 top-1/2 -translate-y-1/2"
-                  aria-label="Close search"
+                  aria-label={common("closeSearch")}
                 >
                   <CloseIcon className="size-5" />
                 </Button>

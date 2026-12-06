@@ -5,7 +5,7 @@ import process from "node:process"
 const root = process.cwd()
 const read = (file) => readFile(path.join(root, file), "utf8")
 
-const [data, main, api, browserDb, pkgRaw, layout, page, explorer, styles, generator, semanticRules, catalog, srgbl, keyWitness, keyWitnessLib, exportHook, exportReader, consoleSession, consoleLogin, consoleLayout, consoleLedger, consoleBalance, consoleSpectrum, consoleDisagreement, consoleCoverage, consoleCompare, consoleProfile] = await Promise.all([
+const [data, main, api, browserDb, pkgRaw, layout, page, explorer, styles, generator, semanticRules, catalog, srgbl, keyWitness, keyWitnessLib, exportHook, exportReader, consoleSession, consoleLogin, consoleLayout, consoleLedger, consoleBalance, consoleSpectrum, consoleDisagreement, consoleCoverage, consoleCompare, consoleProfile, messagesEn, messagesId] = await Promise.all([
   read("src/data.ts"),
   read("src/corpus-app.tsx"),
   read("src/api.ts"),
@@ -33,6 +33,8 @@ const [data, main, api, browserDb, pkgRaw, layout, page, explorer, styles, gener
   read("src/app/admin/(console)/coverage/page.tsx"),
   read("src/app/admin/(console)/compare/page.tsx"),
   read("src/app/admin/(console)/profile/page.tsx"),
+  read("messages/en.json"),
+  read("messages/id.json"),
 ])
 
 const pkg = JSON.parse(pkgRaw)
@@ -187,12 +189,37 @@ expect(consoleSpectrum.includes("empty selection, not evidence"), "an empty resu
 expect(keyWitnessLib.includes("frameLabel") && keyWitnessLib.includes("available: {"), "the spectrum must expose facet availability")
 
 // The landing page routes a reader; the corpus app lives on its own route.
-expect(page.includes("Trace the text. Preserve the difference.") && page.includes('href="/explorer"'), "the landing page must state the thesis and route to the explorer")
-expect(page.includes("SOURCE → EDITION → PASSAGE → ASSERTION → EVIDENCE → PROVENANCE"), "the landing page must show the trace chain")
+const landingCopy = `${page}\n${messagesEn}`
+expect(landingCopy.includes("Trace the text. Preserve the difference.") && page.includes('href="/explorer"'), "the landing page must state the thesis and route to the explorer")
+expect(
+  ["Source", "Edition", "Passage", "Assertion", "Evidence", "Provenance"].every((step) => messagesEn.includes(`"${step}"`)),
+  "the landing page must show the trace chain",
+)
 expect(page.includes('href="/admin"') && page.includes('href="/research/key-witness"'), "the landing page must route to the console and the key card")
-expect(page.includes("No global score") && page.includes("no tradition ranking"), "the landing page must state the boundaries")
+expect(landingCopy.includes("No global score") && landingCopy.includes("no tradition ranking"), "the landing page must state the boundaries")
 expect(!page.includes("CorpusApp"), "the landing page must not be the browser corpus app")
 expect(explorer.includes("CorpusApp"), "the corpus app must remain reachable at /explorer")
+
+// Every locale ships the same message keys, so no surface renders a fallback.
+const messageKeys = (messages) => {
+  const keys = []
+  const walk = (node, prefix) => {
+    for (const [key, value] of Object.entries(node)) {
+      const next = prefix ? `${prefix}.${key}` : key
+      if (value && typeof value === "object" && !Array.isArray(value)) walk(value, next)
+      else keys.push(next)
+    }
+  }
+  walk(JSON.parse(messages), "")
+  return keys.sort()
+}
+const enKeys = messageKeys(messagesEn)
+const idKeys = messageKeys(messagesId)
+expect(enKeys.length > 0, "the English message catalog must not be empty")
+expect(
+  enKeys.length === idKeys.length && enKeys.every((key, i) => key === idKeys[i]),
+  "the English and Indonesian message catalogs must carry the same keys",
+)
 
 // The reader app must read as the same product as the landing page and the console.
 expect(main.includes("MoonWitness") && !main.includes("RGBL"), "the explorer must carry the MoonWitness brand, not the legacy RGBL one")

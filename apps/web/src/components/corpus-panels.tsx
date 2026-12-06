@@ -186,15 +186,15 @@ export function RightsTable({ records }: { records: RightsRow[] }) {
 
   return (
     <Table>
-      <TableHeader>
+      <TableHead>
         <TableRow>
-          <TableHead>Source</TableHead>
-          <TableHead>Availability</TableHead>
-          <TableHead>Rights</TableHead>
-          <TableHead>License</TableHead>
-          <TableHead>SHA-256</TableHead>
+          <TableHeader>Source</TableHeader>
+          <TableHeader>Availability</TableHeader>
+          <TableHeader>Rights</TableHeader>
+          <TableHeader>License</TableHeader>
+          <TableHeader>SHA-256</TableHeader>
         </TableRow>
-      </TableHeader>
+      </TableHead>
       <TableBody>
         {records.map((record) => (
           <TableRow key={record.id}>
@@ -251,14 +251,14 @@ export function RelationsTable({ rows }: { rows: RelationRow[] }) {
 
   return (
     <Table>
-      <TableHeader>
+      <TableHead>
         <TableRow>
-          <TableHead>Relation</TableHead>
-          <TableHead>Subject</TableHead>
-          <TableHead>Object</TableHead>
-          <TableHead>Method</TableHead>
+          <TableHeader>Relation</TableHeader>
+          <TableHeader>Subject</TableHeader>
+          <TableHeader>Object</TableHeader>
+          <TableHeader>Method</TableHeader>
         </TableRow>
-      </TableHeader>
+      </TableHead>
       <TableBody>
         {rows.map((row) => (
           <TableRow key={row.id}>
@@ -319,14 +319,14 @@ export function SemanticRulesTable({ rows }: { rows: SemanticRuleRow[] }) {
 
   return (
     <Table>
-      <TableHeader>
+      <TableHead>
         <TableRow>
-          <TableHead>Guardrail</TableHead>
-          <TableHead>Context</TableHead>
-          <TableHead>Epistemic state</TableHead>
-          <TableHead className="text-right">Sources</TableHead>
+          <TableHeader>Guardrail</TableHeader>
+          <TableHeader>Context</TableHeader>
+          <TableHeader>Epistemic state</TableHeader>
+          <TableHeader className="text-right">Sources</TableHeader>
         </TableRow>
-      </TableHeader>
+      </TableHead>
       <TableBody>
         {rows.map((row) => (
           <TableRow key={row.id}>

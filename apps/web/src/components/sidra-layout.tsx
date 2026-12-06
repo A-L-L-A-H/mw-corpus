@@ -3,6 +3,7 @@
 import { ReactNode } from "react";
 import { SidraNavigation } from "@/components/sidra-navigation";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "@/components/use-translations";
 
 interface SidraLayoutProps {
   children: ReactNode;
@@ -10,6 +11,9 @@ interface SidraLayoutProps {
 }
 
 export function SidraLayout({ children, className }: SidraLayoutProps) {
+  const t = useTranslations("home.footer");
+  const common = useTranslations("common");
+
   return (
     <div className={cn("min-h-screen bg-background text-foreground", className)}>
       <SidraNavigation />
@@ -26,7 +30,7 @@ export function SidraLayout({ children, className }: SidraLayoutProps) {
               <div className="leading-tight">
                 <p className="text-sm font-medium">MoonWitness</p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                  Trace the text
+                  {t("tagline")}
                 </p>
               </div>
             </div>
@@ -34,26 +38,24 @@ export function SidraLayout({ children, className }: SidraLayoutProps) {
               className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground"
               aria-label="Footer navigation"
             >
-              <a href="/" className="hover:text-foreground transition-colors">Discover</a>
-              <a href="/connect" className="hover:text-foreground transition-colors">Connect</a>
-              <a href="/explorer" className="hover:text-foreground transition-colors">Explore</a>
-              <a href="/learn" className="hover:text-foreground transition-colors">Learn</a>
-              <a href="/research/srgbl" className="hover:text-foreground transition-colors">Research</a>
-              <a href="/admin" className="hover:text-foreground transition-colors">Console</a>
+              <a href="/" className="hover:text-foreground transition-colors">{t("discover")}</a>
+              <a href="/connect" className="hover:text-foreground transition-colors">{t("connect")}</a>
+              <a href="/explorer" className="hover:text-foreground transition-colors">{t("explore")}</a>
+              <a href="/learn" className="hover:text-foreground transition-colors">{t("learn")}</a>
+              <a href="/research/srgbl" className="hover:text-foreground transition-colors">{t("research")}</a>
+              <a href="/admin" className="hover:text-foreground transition-colors">{t("console")}</a>
               <a
                 href="https://github.com/A-L-L-A-H/mw-corpus"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-foreground transition-colors"
               >
-                Repository
+                {t("repository")}
               </a>
             </nav>
           </div>
           <p className="mt-6 max-w-3xl text-xs leading-relaxed text-muted-foreground text-center md:text-left">
-            MoonWitness preserves canonical TEXT identity and provenance. Interpretation, event claims, person identity
-            and legal conclusions stay downstream. Every source has an identity. Every relationship has evidence. Every
-            discovery has a trace.
+            {t("description")}
           </p>
         </div>
       </footer>

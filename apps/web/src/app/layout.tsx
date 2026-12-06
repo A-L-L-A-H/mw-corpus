@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 
 import { MoonWitnessProviderWrapper } from "@/components/moonwitness-provider"
+import { LocaleProvider } from "@/components/locale-provider"
 
 import "@moonwitness/ui/styles.css"
 import "./globals.css"
@@ -32,7 +33,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className="min-h-screen antialiased">
-        <MoonWitnessProviderWrapper>{children}</MoonWitnessProviderWrapper>
+        <LocaleProvider>
+          <MoonWitnessProviderWrapper>{children}</MoonWitnessProviderWrapper>
+        </LocaleProvider>
       </body>
     </html>
   )
