@@ -37,10 +37,10 @@ import {
   type Work,
   type WorkHierarchy,
 } from "./data"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
+import { Badge } from "@moonwitness/ui/components/badge"
+import { Button } from "@moonwitness/ui/components/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@moonwitness/ui/components/card"
+import { Input } from "@moonwitness/ui/components/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import {
   Select,
@@ -48,11 +48,10 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
-import { Skeleton } from "@/components/ui/skeleton"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ThemeToggle } from "@/components/theme-toggle"
+} from "@moonwitness/ui/components/select"
+import { Separator } from "@moonwitness/ui/components/separator"
+import { Skeleton } from "@moonwitness/ui/components/skeleton"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@moonwitness/ui/components/tabs"
 import {
   EmptyState,
   EvidenceList,
@@ -74,14 +73,6 @@ import { cn } from "@/lib/utils"
 type SourceMode = "api" | "browser" | "catalog"
 
 const ALL_TRADITIONS = "all"
-
-const sections = [
-  { id: "explore", label: "Corpus" },
-  { id: "passage", label: "Text trace" },
-  { id: "evidence", label: "Evidence" },
-  { id: "provenance", label: "Provenance" },
-  { id: "principles", label: "Rules" },
-]
 
 function strongestSource(...sources: SourceMode[]): SourceMode {
   if (sources.includes("api")) return "api"
@@ -491,70 +482,6 @@ export default function CorpusApp() {
 
   return (
     <div className="min-h-svh bg-background">
-      <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4">
-          <a href="/" className="flex items-center gap-2.5">
-            <span className="grid size-8 place-items-center rounded-sm border border-border font-mono text-[10px] tracking-[0.16em]">
-              MW
-            </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-medium tracking-tight">MoonWitness</span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Corpus explorer</span>
-            </span>
-          </a>
-          <nav className="ml-4 hidden items-center gap-0.5 md:flex" aria-label="Primary">
-            {sections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className="rounded-sm px-3 py-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              >
-                {section.label}
-              </a>
-            ))}
-            <a
-              href="/research/key-witness"
-              className="rounded-sm px-3 py-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              Key witness
-            </a>
-            <a
-              href="/admin"
-              className="rounded-sm px-3 py-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              Console
-            </a>
-            <a
-              href="https://github.com/bjo163/moonwitness-corpus"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-sm px-3 py-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              Repository
-            </a>
-          </nav>
-          <nav className="ml-auto flex items-center gap-0.5 md:hidden" aria-label="Primary">
-            <a
-              href="/research/key-witness"
-              className="rounded-sm px-2 py-1 text-xs whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              Key witness
-            </a>
-            <a
-              href="/admin"
-              className="rounded-sm px-2 py-1 text-xs whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              Console
-            </a>
-          </nav>
-          <div className="ml-auto flex items-center gap-2">
-            <span className="inline-flex rounded-sm border px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
-              {sourceModeLabel(sourceMode)}
-            </span>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
 
       <main id="top">
         <section className="border-b">
@@ -695,11 +622,11 @@ export default function CorpusApp() {
                     <Card key={result.id} className="gap-3 py-4">
                       <CardContent className="px-4">
                         <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant="secondary" className="font-mono text-[10px]">
+                          <Badge variant="default" className="font-mono text-[10px]">
                             {result.kind}
                           </Badge>
                           {result.tradition ? (
-                            <Badge variant="outline" className="text-[10px]">
+                            <Badge variant="cyan" className="text-[10px]">
                               {result.tradition}
                             </Badge>
                           ) : null}
@@ -834,7 +761,7 @@ export default function CorpusApp() {
                       >
                         <CardContent className="px-4">
                           <div className="flex items-center justify-between gap-2">
-                            <Badge variant={selectedWork?.id === work.id ? "default" : "secondary"} className="text-[10px]">
+                            <Badge variant={selectedWork?.id === work.id ? "primary" : "default"} className="text-[10px]">
                               {work.tradition}
                             </Badge>
                             <span className="text-[11px] font-mono uppercase text-muted-foreground">{work.language ?? "mul"}</span>
@@ -1125,7 +1052,7 @@ export default function CorpusApp() {
                   trace.provenanceRecords.map((record) => (
                     <Card key={record.id} className="gap-3 py-4">
                       <CardContent className="px-4">
-                        <Badge variant="secondary" className="text-[10px]">
+                        <Badge variant="default" className="text-[10px]">
                           provenance
                         </Badge>
                         <h3 className="mt-2 text-sm font-semibold break-words">
@@ -1183,41 +1110,13 @@ export default function CorpusApp() {
                 </Card>
               ))}
             </div>
+            <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
+              MoonWitness owns canonical TEXT identity and provenance. Interpretation, event claims, person identity and
+              legal conclusions stay downstream.
+            </p>
           </section>
         </div>
       </main>
-
-      <footer className="border-t">
-        <div className="mx-auto max-w-7xl px-4 py-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5">
-              <span className="grid size-8 place-items-center rounded-sm border border-border font-mono text-[10px] tracking-[0.16em]">
-                MW
-              </span>
-              <div className="leading-tight">
-                <p className="text-sm font-medium">MoonWitness</p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Trace the text.</p>
-              </div>
-            </div>
-            <nav className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              <a className="hover:text-foreground" href="/">Home</a>
-              <a className="hover:text-foreground" href="/research/srgbl">Research</a>
-              <a className="hover:text-foreground" href="/research/key-witness">Key card</a>
-              <a className="hover:text-foreground" href="/admin">Console</a>
-              <a className="hover:text-foreground" href="https://github.com/bjo163/moonwitness-corpus" target="_blank" rel="noreferrer">
-                Repository
-              </a>
-              <a className="hover:text-foreground" href="https://github.com/bjo163/rocksoul-assets" target="_blank" rel="noreferrer">
-                Assets
-              </a>
-            </nav>
-          </div>
-          <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-            MoonWitness owns canonical TEXT identity and provenance. Interpretation, event claims, person identity and legal
-            conclusions stay downstream.
-          </p>
-        </div>
-      </footer>
     </div>
   )
 }

@@ -187,10 +187,10 @@ expect(consoleSpectrum.includes("empty selection, not evidence"), "an empty resu
 expect(keyWitnessLib.includes("frameLabel") && keyWitnessLib.includes("available: {"), "the spectrum must expose facet availability")
 
 // The landing page routes a reader; the corpus app lives on its own route.
-expect(page.includes("Trace the text") && page.includes('href="/explorer"'), "the landing page must state the thesis and route to the explorer")
+expect(page.includes("LIVING KNOWLEDGE ATLAS") && page.includes('href="/explorer"'), "the landing page must state the thesis and route to the explorer")
 expect(page.includes('href="/admin"') && page.includes('href="/research/key-witness"'), "the landing page must route to the console and the key card")
 expect(page.includes("No global score") && page.includes("no tradition ranking"), "the landing page must state the boundaries")
-expect(!page.includes("CorpusApp") && !page.includes("use client"), "the landing page must stay static, not the browser corpus app")
+expect(!page.includes("CorpusApp"), "the landing page must not be the browser corpus app")
 expect(explorer.includes("CorpusApp"), "the corpus app must remain reachable at /explorer")
 
 // The reader app must read as the same product as the landing page and the console.

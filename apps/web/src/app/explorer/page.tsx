@@ -1,6 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
+import { SidraLayout } from "@/components/sidra-layout"
 
 const CorpusApp = dynamic(() => import("@/corpus-app"), {
   ssr: false,
@@ -12,10 +13,14 @@ const CorpusApp = dynamic(() => import("@/corpus-app"), {
 })
 
 /**
- * The corpus workspace moved off `/` when the landing page took that route. The
- * application itself is unchanged: still browser-only, still reading the same
- * generated catalog and browser database.
+ * The corpus workspace lives inside the shared MoonWitness layout so every
+ * route renders one coherent design language instead of a separate light-theme
+ * shell.
  */
 export default function ExplorerPage() {
-  return <CorpusApp />
+  return (
+    <SidraLayout>
+      <CorpusApp />
+    </SidraLayout>
+  );
 }

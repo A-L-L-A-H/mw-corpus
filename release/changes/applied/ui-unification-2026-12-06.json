@@ -1,0 +1,5 @@
+{
+  "format": "moonwitness-release-change-v1",
+  "summary": "Unify MoonWitness web UI on @moonwitness/ui: single MoonWitnessProvider at root, 9 duplicate local primitives removed, dead nav routes /connect /learn /methodology restored with canonical pages, explorer stats served from the browser-local chunked SQLite database, contract test passing",
+  "corpusRelease": "minor"
+}

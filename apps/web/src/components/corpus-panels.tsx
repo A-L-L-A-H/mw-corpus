@@ -1,10 +1,10 @@
 import type { LucideIcon } from "lucide-react"
 import { ArrowRight, FileText, Link2, ScrollText } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Badge } from "@moonwitness/ui/components/badge"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@moonwitness/ui/components/card"
+import { Separator } from "@moonwitness/ui/components/separator"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@moonwitness/ui/components/table"
 import type { ContentLane, EvidenceRecord, SemanticRuleRow } from "@/data"
 import { cn } from "@/lib/utils"
 
@@ -92,11 +92,11 @@ export function HierarchyTrace({ items }: { items: HierarchyItem[] }) {
           </div>
           <div className="min-w-0 flex-1 pb-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="font-mono text-[10px]">
+              <Badge variant="default" className="font-mono text-[10px]">
                 {item.kind}
               </Badge>
               {item.state === "missing" ? (
-                <Badge variant="outline" className="text-[10px] text-muted-foreground">
+                <Badge variant="cyan" className="text-[10px] text-muted-foreground">
                   missing
                 </Badge>
               ) : null}
@@ -136,11 +136,11 @@ export function TextLanes({ lanes }: { lanes: ContentLane[] }) {
             <Badge variant="default" className="font-mono text-[10px] uppercase">
               {lane.language}
             </Badge>
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="cyan" className="text-[10px]">
               {lane.representation}
             </Badge>
             {lane.script ? (
-              <Badge variant="secondary" className="font-mono text-[10px]">
+              <Badge variant="default" className="font-mono text-[10px]">
                 {lane.script}
               </Badge>
             ) : null}
@@ -206,7 +206,7 @@ export function RightsTable({ records }: { records: RightsRow[] }) {
               {record.revision ? <p className="mt-1 text-[11px] text-muted-foreground">{record.revision}</p> : null}
             </TableCell>
             <TableCell>
-              <Badge variant={record.state === "available" ? "secondary" : "outline"} className="text-[10px]">
+              <Badge variant={record.state === "available" ? "default" : "cyan"} className="text-[10px]">
                 {record.availability ?? "unknown"}
               </Badge>
             </TableCell>
@@ -263,7 +263,7 @@ export function RelationsTable({ rows }: { rows: RelationRow[] }) {
         {rows.map((row) => (
           <TableRow key={row.id}>
             <TableCell>
-              <Badge variant={row.state === "available" ? "secondary" : "outline"} className="text-[10px]">
+              <Badge variant={row.state === "available" ? "default" : "cyan"} className="text-[10px]">
                 {row.relation}
               </Badge>
             </TableCell>
@@ -299,7 +299,7 @@ export function EvidenceList({ items }: { items: EvidenceRecord[] }) {
       {items.map((item) => (
         <div key={item.id} className="rounded-lg border p-3">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="default" className="text-[10px]">
               {item.relation ?? "evidence"}
             </Badge>
             <IdCode id={item.target} className="max-w-[22rem]" />
