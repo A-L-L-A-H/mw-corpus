@@ -48,10 +48,18 @@ test('public package contract fixes the @moonwitness scope and all P8 targets', 
   ])
 })
 
-test('npm publishing remains explicitly gated while license/scope authorization is unresolved', async () => {
+test('npm publishing is enabled after the owner authorized the MIT license and scope', async () => {
   const contract = JSON.parse(await readFile(join(root, 'release/package-contract.json'), 'utf8'))
-  assert.equal(contract.npmPublishEnabled, false)
-  assert.ok(contract.publicationBlockers.length >= 2)
+  assert.equal(contract.npmPublishEnabled, true)
+  assert.equal(contract.publicationBlockers.length, 0)
+  const license = await readFile(join(root, 'LICENSE'), 'utf8')
+  assert.match(license, /MIT License/)
+})
+
+test('npm publication keeps provenance attestation inside GitHub Actions', async () => {
+  const publisher = await readFile(join(root, 'scripts/publish-npm.ts'), 'utf8')
+  assert.match(publisher, /GITHUB_ACTIONS/u)
+  assert.match(publisher, /--provenance/u)
 })
 
 test('aggregate release version is stored separately from spec and dataset versions', async () => {

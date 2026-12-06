@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import { mkdir, readFile, readdir, rm, writeFile, cp } from 'node:fs/promises'
-import { join, relative, resolve, sep } from 'node:path'
+import { basename, join, relative, resolve, sep } from 'node:path'
 import { promisify } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
@@ -184,6 +184,7 @@ async function packPackage(
     name: pkg.name,
     version: sourceManifest.version,
     description: pkg.description,
+    license: 'MIT',
     type: 'module',
     engines: { node: '>=20' },
     repository: {
@@ -193,7 +194,7 @@ async function packPackage(
     },
     homepage: `https://github.com/bjo163/moonwitness-corpus/tree/main/${pkg.path}`,
     bugs: { url: 'https://github.com/bjo163/moonwitness-corpus/issues' },
-    files: ['dist', 'spec', 'README.md'],
+    files: ['dist', 'spec', 'README.md', 'LICENSE'],
     publishConfig: { access: 'public', registry: contract.registry },
     dependencies: rewriteDependencies(sourceManifest.dependencies, versions)
   }
@@ -220,13 +221,13 @@ async function packPackage(
 
   await writeFile(join(stageRoot, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
   await writeFile(join(stageRoot, 'README.md'), generatedReadme(pkg), 'utf8')
+  await cp(join(root, 'LICENSE'), join(stageRoot, 'LICENSE'))
 
   const packageDir = join(releaseDir, 'packages')
   await mkdir(packageDir, { recursive: true })
-  const npmExecutable = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-  const { stdout } = await execFileAsync(npmExecutable, ['pack', '--silent', '--pack-destination', packageDir], { cwd: stageRoot, shell: process.platform === 'win32' })
-  const filename = stdout.trim().split(/\r?\n/).filter(Boolean).at(-1)
-  if (!filename) throw new Error(`npm pack did not return a filename for ${pkg.name}`)
+  const { stdout } = await execFileAsync('bun', ['pm', 'pack', '--quiet', '--destination', packageDir], { cwd: stageRoot })
+  const filename = basename(stdout.trim().split(/\r?\n/).filter(Boolean).at(-1) ?? '')
+  if (!filename.endsWith('.tgz')) throw new Error(`bun pm pack did not return a filename for ${pkg.name}`)
   const artifactPath = join(packageDir, filename)
   const digest = await sha256File(artifactPath)
   digest.path = `packages/${filename}`

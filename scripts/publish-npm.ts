@@ -6,6 +6,8 @@ import { promisify } from 'node:util'
 const execFileAsync = promisify(execFile)
 const root = process.cwd()
 const dryRun = process.argv.includes('--dry-run')
+// Only npm can attest provenance, and only with the OIDC token GitHub Actions provides.
+const provenance = process.env.GITHUB_ACTIONS === 'true'
 const contract = JSON.parse(await readFile(join(root, 'release/package-contract.json'), 'utf8'))
 const manifest = JSON.parse(await readFile(join(root, 'dist/release/release-manifest.json'), 'utf8'))
 
@@ -22,9 +24,9 @@ for (const pkg of manifest.packages) {
     console.log(`[dry-run] npm publish ${pkg.name}@${pkg.version} from ${pkg.artifact}`)
   } else {
     console.log(`Publishing ${pkg.name}@${pkg.version}`)
-    await execFileAsync('npm', ['publish', tarball, '--access', 'public', '--provenance'], {
-      cwd: root,
-      env: process.env
-    })
+    const [command, ...args] = provenance
+      ? ['npm', 'publish', tarball, '--access', 'public', '--provenance']
+      : ['bun', 'publish', tarball, '--access', 'public']
+    await execFileAsync(command, args, { cwd: root, env: process.env })
   }
 }

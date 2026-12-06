@@ -12,7 +12,7 @@ This file is a concise implementation/release snapshot. `TODO.md` remains the ca
 - All workflows are manual-only (`workflow_dispatch`); there is no push/PR CI, schedule, or Dependabot automation. All `uses:` entries remain pinned to 40-character commit SHAs.
 - TODO ↔ Issues sync is check-only and manual: it never writes or pushes to a protected branch. Drift fails the run with an artifact report.
 - `bun run research:audit` is a read-only contract audit of TODO markers, research issue metadata, and PR heads. It never mutates issues or data; see `docs/RESEARCH_ISSUE_LIFECYCLE.md`.
-- P8 npm publication is **blocked on owner decisions**; see `docs/P8-RELEASE-DECISION.md`. Issues #92–#96 stay open.
+- P8 npm publication happened on 2026-12-07: all seven `@moonwitness/corpus-*` packages are on the registry at `0.1.0` under MIT, without provenance and without a GitHub Release; see `docs/P8-RELEASE-DECISION.md`. Issues #92–#96 are not closed yet.
 - P12-006 (Pali↔English Dhammapada alignment) remains `blocked_pending_source_language_rights_audit`. Issue #149 carries a corrected status comment; the earlier "Completed and verified" comment is not supported by the data.
 - The experimental `ui/vercel-observatory` branch was removed; its head is preserved by tag `archive/ui-vercel-observatory-2026-10-24`.
 

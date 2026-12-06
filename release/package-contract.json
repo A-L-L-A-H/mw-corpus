@@ -2,11 +2,8 @@
   "format": "moonwitness-package-contract-v1",
   "scope": "@moonwitness",
   "registry": "https://registry.npmjs.org/",
-  "npmPublishEnabled": false,
-  "publicationBlockers": [
-    "A repository-wide code license has not been selected.",
-    "Ownership and publish permission for the @moonwitness npm scope have not been confirmed in this repository."
-  ],
+  "npmPublishEnabled": true,
+  "publicationBlockers": [],
   "packages": [
     {
       "path": "packages/core",
