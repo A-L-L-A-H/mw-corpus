@@ -10,6 +10,17 @@ This is the operator/developer map for the MoonWitness RGBL corpus. The corpus c
 
 Pusat dokumentasi arsitektur, spesifikasi teknis, pedoman upstream ingestion, dan panduan integrasi sistem korpus kitab suci dunia **MoonWitness**.
 
+## New here? Read this first
+
+MoonWitness preserves the path from **source → edition → passage → assertion → evidence → provenance**. It answers "where did this text come from, and what supports this claim?" It does not rank traditions, decide doctrine, or turn an assertion into a universal fact.
+
+| Goal | First document |
+| --- | --- |
+| See a real reader journey with concrete inputs and outputs | [MoonWitness explained](./MOONWITNESS-EXPLAINED-WALKTHROUGH.md) |
+| Understand the product story and brand boundaries | [Product story](./PRODUCT-STORY.md) · [Brand and narrative plan](./BRAND-PLAN.md) |
+| Connect an app to the corpus | [Consumer release contract](./CONSUMER_RELEASE_CONTRACT.md) · [Application integration guide](./APP_INTEGRATION_ADVICE.md) |
+| Work on ingestion, engine, or research | Use the engineering start below |
+
 ---
 
 ## START HERE — SRGBL V8 GRANDPLAN / LOCAL AI EXECUTION

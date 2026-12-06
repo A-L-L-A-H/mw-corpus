@@ -8,9 +8,11 @@
 
 ### **TRACE THE TEXT. EXAMINE THE WITNESS. PRESERVE THE DIFFERENCE.**
 
-#### SOURCE · PASSAGE · ASSERTION · EVIDENCE · PROVENANCE
+#### SOURCE → EDITION → PASSAGE → ASSERTION → EVIDENCE → PROVENANCE
 
-A provenance-first **multi-tradition text, scripture, sacred-literature, and evidence corpus** for exact passages, editions, expressions, scoped assertions, source provenance, and reproducible downstream use.
+A provenance-first **multi-tradition text corpus** for exact passages, editions, scoped assertions, source rights, and reproducible downstream use.
+
+**A quoted line without its edition is only a memory. MoonWitness keeps the path from source text to claim inspectable: which work, which edition, which passage, what the source says, what someone asserts about it, and which evidence and provenance support that assertion.**
 
 **MOONWITNESS · ROCKSOUL RESEARCH · STORY × EVENT × PERSON × RGBL × AWS**
 
@@ -55,6 +57,22 @@ P19 micro issues #452–#489 are engineering work packets beneath P19 Epic #446 
 
 
 ---
+
+## Start here
+
+Pick the path that matches what you need. Every path keeps the same source-to-claim chain; only the depth changes.
+
+| You want to… | Start with | What you get |
+| --- | --- | --- |
+| Check a quote, passage, or translation | [Open the corpus reader](/explorer) and the [guided walkthrough](docs/MOONWITNESS-EXPLAINED-WALKTHROUGH.md) | Exact passage, edition, rights, and canonical ID — or an explicit UNKNOWN |
+| Search or serve the corpus in an app | [Quick start](#quick-start), [API endpoints](#quick-start), and [consumer release contract](docs/CONSUMER_RELEASE_CONTRACT.md) | REST API, CLI, versioned artifacts with SHA-256 and commit identity |
+| Understand why claims stay scoped | [Product narrative](docs/MOONWITNESS-P19-PRODUCT-NARRATIVE.md) and [ADR-0003](docs/decisions/ADR-0003-assertions-not-global-facts.md) | The boundary between text, claim, interpretation, and judgment |
+| Contribute data or code | [CONTRIBUTING.md](CONTRIBUTING.md) and [ingestion methods](docs/INGESTION_METHODS_GUIDE.md) | Pinned upstream artifacts, recipes, checks, and branch rules |
+
+**What it is for:** asking "where did this text come from, and what supports this claim?" — across traditions, languages, and editions, without flattening their differences.
+
+**What it is not:** a ranking of scriptures, a general-purpose chatbot, an automatic tafsir, or a database that overwrites canonical text. See [Research principles](#research-principles) and the [brand and narrative plan](docs/BRAND-PLAN.md).
+
 <!-- ROCKSOUL_FIELD_NOTE_START -->
 <div align="center">
 

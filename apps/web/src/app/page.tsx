@@ -96,25 +96,34 @@ interface EntryPoint {
 const entryPoints: EntryPoint[] = [
   {
     name: "Connect",
-    description: "Interactive knowledge graph — explore textual relationships, alignments, and evidence across traditions.",
+    description: "Follow textual relationships and alignments. Each connection keeps its evidence and its own source identity.",
     icon: WorkflowIcon,
     href: "/connect",
     accent: "cyan",
   },
   {
     name: "Explore",
-    description: "Digital library — browse collections, read source texts, and trace textual provenance.",
+    description: "Find a passage in its edition. Read the text, its rights, and the canonical ID that identifies it.",
     icon: BookOpenIcon,
     href: "/explorer",
     accent: "yellow",
   },
   {
     name: "Learn",
-    description: "Guided paths — structured exploration of traditions, comparative studies, and research tools.",
+    description: "Use guided paths to compare traditions without collapsing their differences into a single verdict.",
     icon: SparkleIcon,
     href: "/learn",
     accent: "violet",
   },
+];
+
+const traceChain = [
+  { label: "Source", note: "pinned artifact" },
+  { label: "Edition", note: "exact expression" },
+  { label: "Passage", note: "canonical ID" },
+  { label: "Assertion", note: "scoped claim" },
+  { label: "Evidence", note: "supporting record" },
+  { label: "Provenance", note: "traceable path" },
 ];
 
 const entryAccentClass: Record<string, string> = {
@@ -325,23 +334,39 @@ export default function DiscoverPage() {
         />
         
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary animate-in fade-in">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-            </span>
-            Living Knowledge Atlas · v0.1
-          </div>
+          {/* Brand promise */}
+          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground animate-in fade-in">
+            SOURCE → EDITION → PASSAGE → ASSERTION → EVIDENCE → PROVENANCE
+          </p>
 
           {/* Main headline */}
-          <h1 className="mt-8 max-w-4xl text-5xl sm:text-7xl font-medium leading-[1.05] text-balance animate-in slide-in-from-bottom">
-            THE LIVING KNOWLEDGE ATLAS
+          <h1 className="mt-6 max-w-4xl text-4xl sm:text-6xl font-medium leading-[1.08] text-balance animate-in slide-in-from-bottom">
+            Trace the text. Preserve the difference.
           </h1>
-          
+
           <p className="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-muted-foreground animate-in slide-in-from-bottom" style={{ animationDelay: "100ms" }}>
-            "Every source has a story. Every idea connects. Discover knowledge across traditions, languages, and time."
+            Examine the witness. A quote without its edition is only a memory; MoonWitness keeps the path from source text to claim inspectable.
           </p>
+
+          {/* The trace chain: one deliberate visual moment, a real sequence */}
+          <ol
+            className="mt-10 flex flex-wrap items-stretch gap-2 sm:gap-3 animate-in slide-in-from-bottom"
+            style={{ animationDelay: "150ms" }}
+            aria-label="The path from source to provenance"
+          >
+            {traceChain.map((step, index) => (
+              <li key={step.label} className="flex items-center gap-2 sm:gap-3">
+                <div className="min-w-0 rounded-lg border border-border/70 bg-muted/30 px-3 py-2.5">
+                  <span className="block font-mono text-[10px] text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="block text-sm font-medium text-foreground">{step.label}</span>
+                  <span className="block text-xs text-muted-foreground">{step.note}</span>
+                </div>
+                {index < traceChain.length - 1 && (
+                  <span className="text-muted-foreground/60" aria-hidden={true}>/</span>
+                )}
+              </li>
+            ))}
+          </ol>
 
           {/* Global Search */}
           <form onSubmit={handleSearch} className="mt-10 max-w-2xl animate-in slide-in-from-bottom" style={{ animationDelay: "200ms" }} role="search">
@@ -584,7 +609,7 @@ export default function DiscoverPage() {
               ["Interpretation", "What a frame reads into it — named, scoped, never universal"],
               ["Judgment", "What no surface here issues: no score, no rank, no verdict"],
             ].map(([term, detail]) => (
-              <PrincipleCard term={term} detail={detail} />
+              <PrincipleCard key={term} term={term} detail={detail} />
             ))}
           </dl>
         </div>
@@ -595,10 +620,10 @@ export default function DiscoverPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <div className="rounded-xl border border-border bg-card text-card-foreground rounded-2xl p-10 sm:p-16 border-primary/30 bg-gradient-to-br from-muted/50 to-background">
             <h2 id="cta" className="text-3xl sm:text-4xl font-medium leading-tight mb-4">
-              Ready to explore?
+              Start with the source
             </h2>
             <p className="max-w-xl mx-auto text-muted-foreground mb-8">
-              Start your journey through the living knowledge atlas. Connect textual relationships, explore source collections, or follow guided learning paths.
+              Follow a relationship to its evidence, open a passage in its edition, or learn the method behind the corpus. Read, trace, then cite.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg">

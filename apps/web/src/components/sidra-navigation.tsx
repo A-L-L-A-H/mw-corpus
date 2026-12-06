@@ -36,7 +36,7 @@ interface SecondaryNavItem {
 const secondaryNavigation: SecondaryNavItem[] = [
   { name: "Research", href: "/research", icon: BookOpenIcon },
   { name: "Methodology", href: "/methodology", icon: SettingsIcon },
-  { name: "Repository", href: "https://github.com/bjo163/moonwitness-corpus", icon: ExternalLinkIcon, external: true },
+  { name: "Repository", href: "https://github.com/A-L-L-A-H/mw-corpus", icon: ExternalLinkIcon, external: true },
 ];
 
 export function SidraNavigation() {
@@ -84,7 +84,7 @@ export function SidraNavigation() {
             <Link
               href="/"
               className="flex items-center gap-3 shrink-0"
-              aria-label="MoonWitness Corpus - Living Knowledge Atlas"
+              aria-label="MoonWitness Corpus — trace the text"
             >
               <span className="grid size-9 place-items-center rounded-sm border border-border/80 font-mono text-[11px] tracking-[0.2em] text-primary">
                 MW
@@ -92,7 +92,7 @@ export function SidraNavigation() {
               <span className="hidden sm:block space-y-0.5">
                 <span className="block text-sm font-medium text-foreground">MoonWitness</span>
                 <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                  Living Knowledge Atlas
+                  Trace the text
                 </span>
               </span>
             </Link>

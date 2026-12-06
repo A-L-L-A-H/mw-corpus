@@ -26,7 +26,7 @@ export function SidraLayout({ children, className }: SidraLayoutProps) {
               <div className="leading-tight">
                 <p className="text-sm font-medium">MoonWitness</p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                  Living Knowledge Atlas
+                  Trace the text
                 </p>
               </div>
             </div>
@@ -41,7 +41,7 @@ export function SidraLayout({ children, className }: SidraLayoutProps) {
               <a href="/research/srgbl" className="hover:text-foreground transition-colors">Research</a>
               <a href="/admin" className="hover:text-foreground transition-colors">Console</a>
               <a
-                href="https://github.com/bjo163/moonwitness-corpus"
+                href="https://github.com/A-L-L-A-H/mw-corpus"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-foreground transition-colors"

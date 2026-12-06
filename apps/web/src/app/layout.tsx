@@ -6,15 +6,15 @@ import "@moonwitness/ui/styles.css"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "MoonWitness Corpus — Living Knowledge Atlas",
+  title: "MoonWitness Corpus — Trace the text",
   description:
-    "MoonWitness Corpus — connect, explore and learn across multi-tradition textual knowledge with exact source identity, rights, evidence and provenance.",
+    "Trace a quote to its source, edition, passage, assertion, evidence and provenance across textual traditions. MoonWitness preserves the difference between text and claim.",
   icons: {
     icon: "https://raw.githubusercontent.com/bjo163/rocksoul-assets/4050b6b5ea88f187a31a304bf978abfe637db9ce/moonwitness/brand/favicon.svg",
   },
   openGraph: {
-    title: "MoonWitness Corpus — Living Knowledge Atlas",
-    description: "Every source has an identity. Every relationship has evidence. Every discovery has a trace.",
+    title: "MoonWitness Corpus — Trace the text",
+    description: "Every source has an identity. Every claim has evidence. Every difference is preserved.",
   },
 }
 
