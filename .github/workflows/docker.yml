@@ -88,7 +88,10 @@ jobs:
             "$IMAGE_TAG" > artifacts/container-id.txt
 
           healthy=0
-          for attempt in {1..60}; do
+          # shortcut: 120s budget (60x2s) was too tight — the entrypoint copies the
+          # 733MB corpus.sqlite before the API binds (~130s on cold cache); upgrade to
+          # baking the DB at its final path once the image ships it there.
+          for attempt in {1..120}; do
             if curl --fail --silent --show-error --max-time 5 \
               "http://127.0.0.1:${HOST_PORT}/v1/health" > artifacts/container-health.json 2>/dev/null &&
               grep -q '"status":"healthy"' artifacts/container-health.json; then
