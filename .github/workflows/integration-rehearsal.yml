@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   prove-integration:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 60
     steps:
       - name: Checkout dev and fetch full history without write credentials
