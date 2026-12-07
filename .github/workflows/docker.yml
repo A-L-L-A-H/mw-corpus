@@ -90,10 +90,10 @@ jobs:
             "$IMAGE_TAG" > artifacts/container-id.txt
 
           healthy=0
-          # shortcut: 900s budget (450x2s) covers cold SQLite open on 733MB corpus;
+          # shortcut: 1500s budget (750x2s) covers cold SQLite open on 733MB corpus; runner takes ~16min on cold first-open covers cold SQLite open on 733MB corpus;
           # CORPUS_DB_PATH above skips the entrypoint cp; upgrade: move health probe
           # behind a readiness endpoint so startup time is bounded.
-          for attempt in {1..450}; do
+          for attempt in {1..750}; do
             if curl --fail --silent --show-error --max-time 5 \
               "http://127.0.0.1:${HOST_PORT}/v1/health" > artifacts/container-health.json 2>/dev/null &&
               grep -q '"status":"healthy"' artifacts/container-health.json; then
