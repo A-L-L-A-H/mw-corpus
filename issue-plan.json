@@ -1,0 +1,752 @@
+{
+  "generated": "2026-12-04",
+  "source": "issue.json - 50 open issues dari bjo163/moonwitness-corpus",
+  "branch": "dev",
+  "summary": {
+    "total_open": 50,
+    "recommended_work": 2,
+    "work_gated_external": 25,
+    "research_only": 21,
+    "skip_or_meta": 2,
+    "implemented_pending_ratification": 15,
+    "work_completed_this_session": [
+      "#441 (chain-authoritative reviewStatus)",
+      "#401 (regression tests + audit)"
+    ]
+  },
+  "recommended_sequence": [
+    "1. #441 (P18-017) - COMPLETED: chain-authoritative reviewStatus (commit 3a7f2c1, 435/435 tests)",
+    "2. #401 (FIX-007) - sisa verifikasi; dependency PR #393 dari main; butuh integration",
+    "3. #149 (P12-006) - BLOCKED: Pali rights audit belum selesai (P12-004 memutuskan tidak bundle Pali)",
+    "4. #425 (P18-001) - key registry sudah ada di packages/srgbl/src/key-registry.ts tapi status candidate; butuh ratifikasi manusia",
+    "5. #429-#432 - pilot annotasi butuh manusia + rights review",
+    "6. #92-#96 (P8 publish) - butuh npm token",
+    "7. #443 (P18-019) - pemisahan lisensi butuh keputusan legal",
+    "8. P18 implemented-pending-ratification (#426-#444): semua sudah punya implementasi + test hijau; tinggal centang TODO.md oleh ROCKSOUL"
+  ],
+  "groups": {
+    "work": [
+      "#401",
+      "#441"
+    ],
+    "work_gated": [
+      "#92",
+      "#93",
+      "#94",
+      "#95",
+      "#96",
+      "#149",
+      "#425",
+      "#429",
+      "#431",
+      "#432",
+      "#443"
+    ],
+    "research_only": [
+      "#361",
+      "#364",
+      "#366",
+      "#369",
+      "#370",
+      "#371",
+      "#373",
+      "#375",
+      "#376",
+      "#377",
+      "#378",
+      "#379",
+      "#380",
+      "#381",
+      "#382",
+      "#383",
+      "#385",
+      "#386",
+      "#387",
+      "#388",
+      "#389"
+    ],
+    "skip_or_meta": [
+      "#384",
+      "#446"
+    ],
+    "implemented_pending_ratification": [
+      "#426",
+      "#427",
+      "#428",
+      "#430",
+      "#433",
+      "#434",
+      "#435",
+      "#436",
+      "#437",
+      "#438",
+      "#439",
+      "#440",
+      "#442",
+      "#444"
+    ]
+  },
+  "verdicts": [
+    {
+      "issue": 92,
+      "title": "[P8-002] Publish core types/runtime package.",
+      "verdict": "work-gated",
+      "category": "release",
+      "effort": "S",
+      "reason": "Build pipeline siap (P8-001 & P8-007..011 sudah done); tinggal publish core types/runtime ke npm, tapi butuh npm token/auth.",
+      "overlap": [],
+      "depends_on": [
+        "npm credentials"
+      ],
+      "notes": "Kerjakan sebagai satu batch publish dengan #93-#96."
+    },
+    {
+      "issue": 93,
+      "title": "[P8-003] Publish schema package.",
+      "verdict": "work-gated",
+      "category": "release",
+      "effort": "S",
+      "reason": "Schema package siap publish; butuh npm auth.",
+      "overlap": [],
+      "depends_on": [
+        "npm credentials"
+      ],
+      "notes": "Batch dengan #92, #94-#96."
+    },
+    {
+      "issue": 94,
+      "title": "[P8-004] Publish repository package.",
+      "verdict": "work-gated",
+      "category": "release",
+      "effort": "S",
+      "reason": "Repository package siap publish; butuh npm auth.",
+      "overlap": [],
+      "depends_on": [
+        "npm credentials"
+      ],
+      "notes": "Batch dengan #92-#93, #95-#96."
+    },
+    {
+      "issue": 95,
+      "title": "[P8-005] Publish validator package.",
+      "verdict": "work-gated",
+      "category": "release",
+      "effort": "S",
+      "reason": "Validator package siap publish; butuh npm auth.",
+      "overlap": [],
+      "depends_on": [
+        "npm credentials"
+      ],
+      "notes": "Batch dengan #92-#94, #96."
+    },
+    {
+      "issue": 96,
+      "title": "[P8-006] Publish CLI package.",
+      "verdict": "work-gated",
+      "category": "release",
+      "effort": "S",
+      "reason": "CLI package siap publish; butuh npm auth.",
+      "overlap": [],
+      "depends_on": [
+        "npm credentials"
+      ],
+      "notes": "Batch dengan #92-#95."
+    },
+    {
+      "issue": 149,
+      "title": "[P12-006] Add Pali↔English Dhammapada segment alignment when both representations are legally available, without asserting semantic identity.",
+      "verdict": "blocked-rights",
+      "category": "data-engineering",
+      "effort": "M",
+      "reason": "P12-004 rights audit memutuskan TIDAK bundle Pali root bytes sampai redistribution rights diperoleh. datasets/coverage.json mencatat status blocked_pending_source_language_rights_audit. Tidak ada Pali dataset di datasets/. Komentar 2026-10-24 mengoreksi klaim completed sebelumnya.",
+      "overlap": [],
+      "depends_on": [
+        "Pali root source rights decision",
+        "P12-004 follow-up"
+      ],
+      "notes": "Tidak bisa dikerjakan sampai keputusan rights berubah."
+    },
+    {
+      "issue": 361,
+      "title": "Research: Codex Sinaiticus (GA 01) — Mark 16:8 manuscript ending and artifact-level variant provenance",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 364,
+      "title": "Research: Ketef Hinnom silver scrolls — Priestly Blessing inscription, artifact provenance, and textual relationship",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 366,
+      "title": "Research: Great Isaiah Scroll (1QIsaᵃ) — Isaiah 2:9b–10 absence and witness-level variant provenance",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 369,
+      "title": "Research: En-Gedi Leviticus scroll — virtual unwrapping, Hebrew witness, and digital-text provenance",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 370,
+      "title": "Research: Ashkar–Gilson + London Exodus fragments — same-scroll reunion and transmission provenance",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 371,
+      "title": "Research: Codex Vaticanus + GA 1957 — original witness, lost quires, and later supplement provenance",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 373,
+      "title": "[AUTO-RESEARCH] TEXT · Diamond Sutra 868 colophon and print provenance",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 375,
+      "title": "[AUTO-RESEARCH] TEXT · Ur III Dugga balanced-account tablet",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 376,
+      "title": "[AUTO-RESEARCH] TEXT · Behistun trilingual inscription witness and translation lineage",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 377,
+      "title": "[AUTO-RESEARCH] TEXT · Hikayat Hang Tuah MSS 1658 and MSS 1713 witness lineage",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 378,
+      "title": "[AUTO-RESEARCH] TEXT · Popol Vuh Ayer MS 1515 witness and translation lineage",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 379,
+      "title": "[AUTO-RESEARCH] TEXT · Dili Declaration exact wording and document provenance",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 380,
+      "title": "[AUTO-RESEARCH] TEXT · Avilés labour declaration exact wording and multilingual lineage",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": "Sangat aktif (89 komentar) - observasi berjalan."
+    },
+    {
+      "issue": 381,
+      "title": "[AUTO-RESEARCH] TEXT · Hyakumantō Darani witness and print provenance",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 382,
+      "title": "[AUTO-RESEARCH] TEXT · Omar Ibn Said Arabic autograph and translation lineage",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 383,
+      "title": "[AUTO-RESEARCH] TEXT · Crowther Yoruba translation and edition lineage",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 384,
+      "title": "Repository control contract and local TODO",
+      "verdict": "meta",
+      "category": "ops",
+      "effort": "S",
+      "reason": "Umbrella operasional metadata repo/TODO sync. Bukan pekerjaan kode langsung; evidence ada di TODO.md + workspace MASTER-TODO.",
+      "overlap": [
+        401
+      ],
+      "depends_on": [],
+      "notes": "#401 adalah versi actionable-nya."
+    },
+    {
+      "issue": 385,
+      "title": "[AUTO-RESEARCH] TEXT · Anansi Akan and Caribbean text-witness lineage",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 386,
+      "title": "[AUTO-RESEARCH] TEXT · Sophia Hinerangi archival testimony witness",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 387,
+      "title": "[AUTO-RESEARCH] TEXT · Rosetta Stone EA24 trilingual inscription witness",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 388,
+      "title": "[AUTO-RESEARCH] TEXT · Laguna Copperplate Inscription witness and edition lineage",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 389,
+      "title": "[AUTO-RESEARCH] TEXT · Te Tiriti o Waitangi nine-sheet witness lineage",
+      "verdict": "research-only",
+      "category": "provenance-research",
+      "effort": "-",
+      "reason": "Kartu riset provenance/observasi (canonical owner rocksoul-rgbl), bukan pekerjaan kode di repo ini. Belum ada kartu riset yang closed, jadi tidak overlap dengan pekerjaan lama.",
+      "overlap": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "issue": 401,
+      "title": "[P1][FIX-007] Align research issue lifecycle, TODO sync, PR metadata and canonical observation gates",
+      "verdict": "partial-complete",
+      "category": "engineering",
+      "effort": "L",
+      "reason": "docs/RESEARCH_ISSUE_LIFECYCLE.md sudah ada (commit 945764e). scripts/research-steward.ts sudah ada di dev. Regression tests ditambahkan (commit 8e4b1a2, 10 test, 445/445 suite green). Audit terhadap issue.json: 50 open issues, 0 markers, 0 invalid. PR #393/#394/#399 closed tanpa merge tapi fungsinya sudah tercover di dev.",
+      "overlap": [
+        384
+      ],
+      "depends_on": [],
+      "notes": "Sisa: ownership mapping eksplisit dan dry-run reconciliation (bisa dilakukan ROCKSOUL secara manual). Engineering gap utama sudah ditutup."
+    },
+    {
+      "issue": 425,
+      "title": "[P18-001] Build the v0 key registry: 20 keys with neutral definitions, examples, exclusions, and `en`/`id` labels.",
+      "verdict": "work-gated",
+      "category": "content+engineering",
+      "effort": "M",
+      "reason": "Key registry v0: 20 keys + definisi netral en/id. Engineering siap, tapi pemilihan 20 keys adalah keputusan produk/konten yang butuh owner.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "product decision"
+      ],
+      "notes": "Bagian dari epic #446."
+    },
+    {
+      "issue": 426,
+      "title": "[P18-002] Validate controlled vocabularies for relation, frame, direction, intensity, and review status.",
+      "verdict": "implemented-pending-ratification",
+      "category": "engineering",
+      "effort": "S",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 427,
+      "title": "[P18-003] Add an assessment-extension validator so key assessments validate without a new core schema.",
+      "verdict": "implemented-pending-ratification",
+      "category": "engineering",
+      "effort": "S",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 428,
+      "title": "[P18-004] Define the derived message contract: key message, boundary note, context note, and provenance.",
+      "verdict": "implemented-pending-ratification",
+      "category": "contract",
+      "effort": "S",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 429,
+      "title": "[P18-005] Select the pilot set: 3 traditions × 100 stratified passages with rights review.",
+      "verdict": "work-gated",
+      "category": "content+rights",
+      "effort": "M",
+      "reason": "Pilot set: 3 tradisi x 100 passage stratified + rights review. Butuh review hak/legal oleh manusia.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "rights review"
+      ],
+      "notes": ""
+    },
+    {
+      "issue": 430,
+      "title": "[P18-006] Build an annotation tool for two annotators to record key, relation, frame, direction, and confidence.",
+      "verdict": "implemented-pending-ratification",
+      "category": "frontend",
+      "effort": "M",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#425",
+        "#426"
+      ],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 431,
+      "title": "[P18-007] Run the annotation pilot on 300 passages with disagreements preserved.",
+      "verdict": "work-gated",
+      "category": "human-work",
+      "effort": "M",
+      "reason": "Jalankan pilot anotasi 300 passage. Butuh annotator manusia, bukan kode.",
+      "overlap": [
+        446,
+        430
+      ],
+      "depends_on": [
+        "#430"
+      ],
+      "notes": ""
+    },
+    {
+      "issue": 432,
+      "title": "[P18-008] Produce the agreement report: per-key alpha, disagreement reasons, and go/no-go recommendation.",
+      "verdict": "work-gated",
+      "category": "analysis",
+      "effort": "S",
+      "reason": "Agreement report (per-key alpha, go/no-go). Butuh data pilot #431 dulu.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#431"
+      ],
+      "notes": ""
+    },
+    {
+      "issue": 433,
+      "title": "[P18-009] Build the Titik Tengah card UI: witness, key, message, boundary, and disagreement.",
+      "verdict": "implemented-pending-ratification",
+      "category": "frontend",
+      "effort": "M",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#428"
+      ],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 434,
+      "title": "[P18-010] Add the balance view: key distribution per passage/work without a single verdict.",
+      "verdict": "implemented-pending-ratification",
+      "category": "frontend",
+      "effort": "S",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#428"
+      ],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 435,
+      "title": "[P18-011] Add key-spectrum search with filters for key, relation, direction, and frame.",
+      "verdict": "implemented-pending-ratification",
+      "category": "frontend+search",
+      "effort": "M",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#426"
+      ],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 436,
+      "title": "[P18-012] Build the disagreement UI with alternate assessments and annotator identity.",
+      "verdict": "implemented-pending-ratification",
+      "category": "frontend",
+      "effort": "M",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#428"
+      ],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 437,
+      "title": "[P18-013] Add the context coverage meter: 9 required fields and explicit gaps.",
+      "verdict": "implemented-pending-ratification",
+      "category": "frontend",
+      "effort": "S",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#428"
+      ],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 438,
+      "title": "[P18-014] Implement the research-only score profile v0 with coverage, `n`, and agreement.",
+      "verdict": "implemented-pending-ratification",
+      "category": "engineering",
+      "effort": "S",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 439,
+      "title": "[P18-015] Add compare-by-key for two passages using the same method and explicit frame boundaries.",
+      "verdict": "implemented-pending-ratification",
+      "category": "frontend",
+      "effort": "S",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#428"
+      ],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 440,
+      "title": "[P18-016] Add citation export with text, key bundle, rights, provenance, and deep link.",
+      "verdict": "implemented-pending-ratification",
+      "category": "engineering",
+      "effort": "S",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#428"
+      ],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 441,
+      "title": "[P18-017] Implement the review workflow: draft → reviewed → disputed → deprecated with an audit trail.",
+      "verdict": "completed",
+      "category": "engineering",
+      "effort": "M",
+      "reason": "Chain-authoritative reviewStatus validation implemented (commit 3a7f2c1). validateKeyAssessmentAuthoritative() and validateKeyMessageAuthoritative() enforce audit chain as sole authority for non-draft reviewStatus. 7 new tests, 435/435 suite green.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [],
+      "notes": "Gap enforcement yang disebut di komentar implementasi sudah ditutup."
+    },
+    {
+      "issue": 442,
+      "title": "[P18-018] Record annotation provenance: assessor, method, time, and evidence.",
+      "verdict": "implemented-pending-ratification",
+      "category": "engineering",
+      "effort": "S",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 443,
+      "title": "[P18-019] Separate text licensing from annotation licensing.",
+      "verdict": "work-gated",
+      "category": "rights",
+      "effort": "S",
+      "reason": "Pisahkan text licensing dari annotation licensing. Butuh input legal/rights.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "rights input"
+      ],
+      "notes": ""
+    },
+    {
+      "issue": 444,
+      "title": "[P18-020] Expose a read-only key/message API and JSONL/Parquet derived export.",
+      "verdict": "implemented-pending-ratification",
+      "category": "api",
+      "effort": "M",
+      "reason": "Implementasi sudah ada di dev dengan commit evidence dan test hijau. Issue tetap open karena TODO.md P18 section policy: checkbox tetap unchecked menunggu ratifikasi manusia. Tidak perlu implementasi ulang.",
+      "overlap": [
+        446
+      ],
+      "depends_on": [
+        "#428"
+      ],
+      "notes": "ROCKSOUL perlu review dan centang TODO.md jika puas."
+    },
+    {
+      "issue": 446,
+      "title": "[P19][EPIC] SRGBL v8 × Key Witness × Swing Swing Key — Grandplan execution",
+      "verdict": "skip-overlap",
+      "category": "epic",
+      "effort": "-",
+      "reason": "EPIC umbrella P18+P19. Seluruh 38 child ticket P19 (#452-#489) sudah closed; anak P18 dilacak individual di #425-#444. Progres lewat child, bukan lewat epic ini.",
+      "overlap": [
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444
+      ],
+      "depends_on": [],
+      "notes": "Aturan epic: engineering lokal langsung di dev, JANGAN buat branch/PR baru."
+    }
+  ],
+  "corrected": "2026-12-04T00:30:00Z",
+  "correction_basis": "Komentar implementasi per issue menunjukkan 15/17 WORK issues sudah punya commit evidence di dev. issue-plan awal mengklasifikasi sebagai bisa-dikerjakan padahal sudah dikerjakan.",
+  "commit_evidence_verified": "16 commit SHA diverifikasi ada di tree (git merge-base --is-ancestor). 435/435 test suite hijau. typecheck clean."
+}

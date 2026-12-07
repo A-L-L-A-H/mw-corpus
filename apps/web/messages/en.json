@@ -1,0 +1,318 @@
+{
+  "common": {
+    "discover": "Discover",
+    "connect": "Connect",
+    "explore": "Explore",
+    "learn": "Learn",
+    "research": "Research",
+    "methodology": "Methodology",
+    "repository": "Repository",
+    "search": "Search corpus...",
+    "searchAria": "Search corpus",
+    "openSearch": "Open search",
+    "closeSearch": "Close search",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "lightTheme": "Switch to light theme",
+    "darkTheme": "Switch to dark theme",
+    "searchResults": "Search results",
+    "foundResults": "Found {count} result(s) for \"{query}\"",
+    "noResults": "No results found",
+    "viewAllResults": "View all results in Explore",
+    "clearSearch": "Clear search",
+    "pressCmdK": "Press {kbd} to focus search · Results open in Explore",
+    "enter": "Enter",
+    "open": "Open",
+    "browse": "Browse",
+    "start": "Start",
+    "relationSurface": "Relation surface {n}",
+    "relationSurfaceDesc": "Placeholder for a connection surface that resolves to real corpus edges only when a reviewer-backed relation exists for the selected records.",
+    "guidedPath": "Guided path {n}",
+    "guidedPathDesc": "Structured exploration of a tradition with evidence traces, variant readings, and provenance tracking through the canonical corpus.",
+    "language": "Language"
+  },
+  "nav": {
+    "moonwitness": "MoonWitness",
+    "tagline": "Trace the text",
+    "console": "Console",
+    "discover": "Discover",
+    "connect": "Connect",
+    "explore": "Explore",
+    "learn": "Learn",
+    "research": "Research",
+    "methodology": "Methodology",
+    "repository": "Repository"
+  },
+  "home": {
+    "badge": "Living Knowledge Atlas · v0.1",
+    "thesis": "Trace the text. Preserve the difference.",
+    "subtitle": "Examine the witness. A quote without its edition is only a memory; MoonWitness keeps the path from source text to claim inspectable.",
+    "traceChain": {
+      "label": "The path from source to provenance",
+      "steps": [
+        {
+          "label": "Source",
+          "note": "pinned artifact"
+        },
+        {
+          "label": "Edition",
+          "note": "exact expression"
+        },
+        {
+          "label": "Passage",
+          "note": "canonical ID"
+        },
+        {
+          "label": "Assertion",
+          "note": "scoped claim"
+        },
+        {
+          "label": "Evidence",
+          "note": "supporting record"
+        },
+        {
+          "label": "Provenance",
+          "note": "traceable path"
+        }
+      ]
+    },
+    "searchPlaceholder": "Search works, passages, or concepts across all traditions…",
+    "entryPoints": {
+      "connect": {
+        "name": "Connect",
+        "description": "Follow textual relationships and alignments. Each connection keeps its evidence and its own source identity."
+      },
+      "explore": {
+        "name": "Explore",
+        "description": "Find a passage in its edition. Read the text, its rights, and the canonical ID that identifies it."
+      },
+      "learn": {
+        "name": "Learn",
+        "description": "Use guided paths to compare traditions without collapsing their differences into a single verdict."
+      }
+    },
+    "statistics": {
+      "title": "Corpus at a Glance",
+      "totalRecords": "Total Records",
+      "canonicalWorks": "Canonical Works",
+      "activeTraditions": "Active Traditions",
+      "datasets": "Datasets",
+      "passages": "Passages",
+      "relations": "Relations"
+    },
+    "featuredPaths": {
+      "kicker": "Guided Exploration",
+      "title": "Begin your journey through the textual traditions",
+      "subtitle": "Each path connects you to real corpus collections with source texts, translations, and textual evidence.",
+      "paths": [
+        {
+          "id": "quran",
+          "title": "Quran & Translations",
+          "description": "Explore the Quranic text across multiple translations and recensions with textual evidence.",
+          "tradition": "islam"
+        },
+        {
+          "id": "bible",
+          "title": "Bible & Textual Witnesses",
+          "description": "Compare biblical manuscripts, translations, and textual variants across traditions.",
+          "tradition": "christianity"
+        },
+        {
+          "id": "hadith",
+          "title": "Hadith Collections",
+          "description": "Navigate authenticated hadith collections with isnad chains and variant readings.",
+          "tradition": "islam"
+        },
+        {
+          "id": "buddhist",
+          "title": "Buddhist Suttas",
+          "description": "Read early Buddhist discourses in Pali with parallel translations and commentary.",
+          "tradition": "buddhism"
+        },
+        {
+          "id": "hindu",
+          "title": "Hindu Philosophical Works",
+          "description": "Explore Upanishads, Bhagavad Gita, and other foundational texts with critical editions.",
+          "tradition": "hinduism"
+        },
+        {
+          "id": "daoist",
+          "title": "Daoist & Confucian Classics",
+          "description": "Study the Daodejing, Zhuangzi, and Confucian analects with textual variants.",
+          "tradition": "daoism"
+        }
+      ]
+    },
+    "traditions": {
+      "kicker": "Traditions in the Corpus",
+      "title": "Textual traditions with canonical records",
+      "records": "records",
+      "datasets": "datasets",
+      "explore": "Explore",
+      "multipleLanguages": "Multiple languages"
+    },
+    "works": {
+      "kicker": "Recently Added Works",
+      "title": "Canonical works available",
+      "browseAll": "Browse all works",
+      "open": "Open",
+      "placeholder": "Canonical textual work record.",
+      "dataset": "MoonWitness corpus"
+    },
+    "principles": {
+      "kicker": "Foundational Principles",
+      "title": "What stays separate in MoonWitness",
+      "subtitle": "No global score is computed and no tradition ranking is published. Text, claims, interpretation and judgment stay distinct.",
+      "items": [
+        {
+          "term": "Text",
+          "detail": "What a witness actually says, under its own licence"
+        },
+        {
+          "term": "Claim",
+          "detail": "What an analysis asserts, with method and evidence"
+        },
+        {
+          "term": "Interpretation",
+          "detail": "What a frame reads into it — named, scoped, never universal"
+        },
+        {
+          "term": "Judgment",
+          "detail": "What no surface here issues: no score, no rank, no verdict"
+        }
+      ],
+      "console": "Open the console",
+      "keyWitness": "View the key witness card"
+    },
+    "cta": {
+      "title": "Start with the source",
+      "subtitle": "Follow a relationship to its evidence, open a passage in its edition, or learn the method behind the corpus. Read, trace, then cite.",
+      "connect": "Enter Connect",
+      "explore": "Browse Collections",
+      "learn": "Start Learning"
+    },
+    "footer": {
+      "tagline": "Trace the text",
+      "discover": "Discover",
+      "connect": "Connect",
+      "explore": "Explore",
+      "learn": "Learn",
+      "research": "Research",
+      "console": "Console",
+      "repository": "Repository",
+      "description": "MoonWitness preserves canonical TEXT identity and provenance. Interpretation, event claims, person identity and legal conclusions stay downstream. Every source has an identity. Every relationship has evidence. Every discovery has a trace."
+    }
+  },
+  "connect": {
+    "kicker": "Four surfaces",
+    "title": "Ways to trace the text",
+    "subtitle": "Each surface answers a different question. They share the same source-to-claim chain.",
+    "surfaces": {
+      "traditionAtlas": {
+        "name": "Tradition atlas",
+        "description": "Open a tradition. Find its works, editions, and passages — each with a canonical ID and pinned source."
+      },
+      "textualAlignments": {
+        "name": "Textual alignments",
+        "description": "Compare parallel witnesses across editions and translations. Identity stays separate; the relation is explicit."
+      },
+      "evidenceTrail": {
+        "name": "Evidence trail",
+        "description": "Follow an assertion back to its passage, edition, artifact, and provenance. Every step is inspectable."
+      },
+      "researchViewer": {
+        "name": "Research viewer",
+        "description": "SRGBL v8 method view — source, reality, governing order, being, light — with rights gates on each stage."
+      }
+    },
+    "relationSurfaces": "Relation surfaces"
+  },
+  "learn": {
+    "kickerTradition": "By tradition",
+    "titleTradition": "Explore a tradition",
+    "subtitleTradition": "Each entry opens the explorer filtered to that tradition. Passages keep their edition, rights, and canonical ID.",
+    "guidedPaths": {
+      "islam": {
+        "title": "Islamic Tradition",
+        "description": "Quran across translations, hadith collections, and exegetical works — each passage with its edition, rights, and canonical ID."
+      },
+      "christianity": {
+        "title": "Christianity Tradition",
+        "description": "Biblical manuscripts, translations, and textual variants with scoped analysis. Identity and translation stay separate."
+      },
+      "buddhism": {
+        "title": "Buddhist Tradition",
+        "description": "Early Buddhist discourses in Pali with parallel translations and commentary. Exact source metadata on every passage."
+      },
+      "hinduism": {
+        "title": "Hindu Tradition",
+        "description": "Upanishads, Bhagavad Gita, and foundational texts with critical editions and variant readings."
+      },
+      "daoism": {
+        "title": "Daoist & Confucian Classics",
+        "description": "Daodejing, Zhuangzi, and Confucian Analects with textual variants across editions."
+      },
+      "judaism": {
+        "title": "Jewish Tradition",
+        "description": "Tanakh (WLC), Mishnah, and Psalms with exact Hebrew text, editions, and provenance."
+      }
+    },
+    "kickerCross": "Cross-tradition",
+    "titleCross": "Research tools",
+    "subtitleCross": "These surfaces work across traditions. They keep the same source-to-claim chain.",
+    "crossTools": {
+      "keyWitness": {
+        "title": "Key Witness cards",
+        "description": "For a specific passage, see the sourced assertion, its evidence, and the derived message — never a universal verdict."
+      },
+      "srgbl": {
+        "title": "SRGBL research viewer",
+        "description": "Five-stage method: Source & Sense → Reality → Governing Order → Being → Light. Rights-gated at each stage."
+      }
+    },
+    "placeholderPaths": "Placeholder guided paths"
+  },
+  "methodology": {
+    "kicker": "Semantic rule contract",
+    "title": "What the interface must never collapse",
+    "subtitle": "Each rule names a distinction the corpus preserves and the product refuses to flatten.",
+    "loading": "Loading semantic rules",
+    "principlesKicker": "Operating principles",
+    "principles": [
+      {
+        "term": "Text is canonical",
+        "detail": "Exact source text, edition, artifact, and provenance stay owned by the corpus. Downstream analysis never overwrites them."
+      },
+      {
+        "term": "Claims stay scoped",
+        "detail": "An assertion carries its class, scope, evidence, and review state. It is never promoted into a universal fact."
+      },
+      {
+        "term": "Missing stays missing",
+        "detail": "Unavailable or unindexed values remain UNKNOWN. The interface never synthesizes a negative fact to fill a gap."
+      },
+      {
+        "term": "Similarity is not identity",
+        "detail": "Alignment may create a scoped relation or review candidate. It never establishes canonical equivalence on its own."
+      },
+      {
+        "term": "Provenance is required",
+        "detail": "Pinned source, revision, checksum, rights, and acquisition activity stay inspectable wherever they were supplied."
+      },
+      {
+        "term": "No global score",
+        "detail": "MoonWitness publishes no cross-tradition ranking, verdict, or leaderboard. Reviewer decisions remain human-owned."
+      }
+    ],
+    "sourceOfTruth": {
+      "badge": "Source of truth",
+      "description": "The full contract, source crosswalk, and release gates live in the repository under docs/ and release/. This page summarizes the user-visible guarantees only — it does not replace them."
+    }
+  },
+  "layout": {
+    "title": "MoonWitness Corpus — Trace the text",
+    "description": "Trace a quote to its source, edition, passage, assertion, evidence and provenance across textual traditions. MoonWitness preserves the difference between text and claim.",
+    "ogTitle": "MoonWitness Corpus — Trace the text",
+    "ogDescription": "Every source has an identity. Every claim has evidence. Every difference is preserved."
+  }
+}

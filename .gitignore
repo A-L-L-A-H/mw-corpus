@@ -1,8 +1,35 @@
 node_modules/
 dist/
+<<<<<<< HEAD
 coverage/
 .env
 .env.*
 *.log
 .DS_Store
 Thumbs.db
+=======
+.turbo/
+# Test-coverage output, not every directory named coverage: the console has a
+# route at apps/web/src/app/admin/(console)/coverage that must stay tracked.
+/coverage/
+coverage/lcov.info
+packages/*/coverage/
+apps/api/coverage/
+apps/web/coverage/
+.pnpm-store/
+.plan/
+apps/web/public/corpus-db/
+apps/web/public/vendor/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+!apps/web/.env.development
+.DS_Store
+*.log
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+>>>>>>> dev

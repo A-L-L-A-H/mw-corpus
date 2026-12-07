@@ -1,2 +1,11 @@
+<<<<<<< HEAD
 * text=auto eol=lf
 corpus/reference/sha256/** -text
+=======
+*.json text eol=lf
+*.jsonl text eol=lf
+*.txt text eol=lf
+*.xml text eol=lf
+*.md text eol=lf
+*.sha256 text eol=lf
+>>>>>>> dev

@@ -1,0 +1,30 @@
+{
+  "name": "@moonwitness/srgbl",
+  "version": "0.0.0-research.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./analysis": "./src/analysis.ts",
+    "./keys": "./src/keys.ts",
+    "./key-registry": "./src/key-registry.ts",
+    "./vocabulary": "./src/vocabulary.ts",
+    "./assessment-extension": "./src/assessment-extension.ts",
+    "./message": "./src/message.ts",
+    "./review-workflow": "./src/review-workflow.ts",
+    "./annotation-provenance": "./src/annotation-provenance.ts",
+    "./licensing": "./src/licensing.ts",
+    "./context-coverage": "./src/context-coverage.ts",
+    "./score-profile": "./src/score-profile.ts",
+    "./citation": "./src/citation.ts",
+    "./key-witness": "./src/key-witness.ts",
+    "./annotation-tool": "./src/annotation-tool.ts",
+    "./agreement": "./src/agreement.ts",
+    "./sources": "./src/sources.ts",
+    "./research-ledger": "./src/research-ledger.ts",
+    "./derived": "./src/derived.ts",
+    "./publication": "./src/publication.ts",
+    "./static": "./src/static.ts"
+  },
+  "description": "Experimental, pure derived SRGBL v8 research scoring primitives. No corpus mutation or scripture ranking."
+}
