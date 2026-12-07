@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   update-home-stats:
-    runs-on: [self-hosted, linux, x64, default]
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 15
     steps:
       - name: Checkout dev
