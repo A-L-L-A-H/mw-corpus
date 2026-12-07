@@ -15,7 +15,7 @@ concurrency:
 jobs:
   verify:
     name: Verify browser database candidate
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout candidate
