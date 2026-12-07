@@ -21,6 +21,8 @@ const PINNED_SETUP_BUN = 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c624218
 const PINNED_CACHE = 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830';
 const PINNED_TRIVY = 'aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25';
 
+const SELF_HOSTED_LABELS = /runs-on: \[self-hosted, Linux, X64, default\]/;
+
 function requireWorkflow(name) {
   assert.ok(workflows.has(name), `${name} must exist`);
   return workflows.get(name);
@@ -96,8 +98,8 @@ test('branch policy has no destructive mutation', () => {
   noMutatingGitOperations(branches);
 });
 
-test('CI is hosted, bun-based, frozen-lockfile based and checks API', () => {
-  assert.match(ci, /runs-on: ubuntu-latest/);
+test('CI is self-hosted, bun-based, frozen-lockfile based and checks API', () => {
+  assert.match(ci, SELF_HOSTED_LABELS);
   assert.match(ci, /pull_request:/);
   assert.match(ci, /push:\s*\n\s+branches:\s*(?:\[\s*dev\s*,\s*main\s*\]|\n\s+- dev\s*\n\s+- main)/);
   assert.ok(ci.includes(PINNED_SETUP_BUN));
@@ -116,9 +118,9 @@ test('CI is hosted, bun-based, frozen-lockfile based and checks API', () => {
   noMutatingGitOperations(ci);
 });
 
-test('Docker validation is hosted, frozen, cached and smoke-tests the container', () => {
+test('Docker validation is self-hosted, frozen, cached and smoke-tests the container', () => {
   const docker = requireWorkflow('docker.yml');
-  assert.match(docker, /runs-on: ubuntu-latest/);
+  assert.match(docker, SELF_HOSTED_LABELS);
   assert.match(docker, /bun install --frozen-lockfile/);
   assert.match(docker, /docker compose config/);
   assert.match(docker, /docker buildx build/);
@@ -131,9 +133,9 @@ test('Docker validation is hosted, frozen, cached and smoke-tests the container'
   assert.match(docker, /\/v1\/search/);
 });
 
-test('security scanning is read-only, frozen and pins every scanner', () => {
+test('security scanning is self-hosted, frozen and pins every scanner', () => {
   const security = requireWorkflow('security.yml');
-  assert.match(security, /runs-on: ubuntu-latest/);
+  assert.match(security, SELF_HOSTED_LABELS);
   assert.match(security, /bun install --frozen-lockfile/);
   assert.match(security, /bun audit --audit-level high/);
   assert.ok(security.includes(PINNED_TRIVY));
@@ -144,9 +146,10 @@ test('security scanning is read-only, frozen and pins every scanner', () => {
   assert.doesNotMatch(security, /(?:contents|packages|id-token):\s*write/);
 });
 
-test('workflows avoid unmanaged runners, unlocked installs and legacy package managers', () => {
+test('workflows use approved runners only', () => {
+  const approvedRunners = /runs-on: (?:ubuntu-latest|\[self-hosted, Linux, X64, default\])/;
   for (const [file, content] of workflows) {
-    assert.doesNotMatch(content, /runs-on:\s*self-hosted/, `${file} must run on a hosted runner`);
+    assert.match(content, approvedRunners, `${file} must run on hosted or approved self-hosted runner`);
     assert.doesNotMatch(content, /--no-frozen-lockfile/, `${file} must install frozen dependencies`);
     assert.doesNotMatch(content, /cache:\s*pnpm/, `${file} must not cache pnpm dependencies`);
     assert.doesNotMatch(content, /\bpnpm\b/i, `${file} must not use pnpm`);
@@ -172,7 +175,7 @@ test('workflow actions are pinned to immutable commit SHAs', () => {
   }
 });
 
-test('manual materialization audits are hosted, pinned, locked and non-mutating', () => {
+test('manual materialization audits are self-hosted, pinned, locked and non-mutating', () => {
   for (const file of [
     'materialize-ancient-egypt-book-dead-budge.yml',
     'materialize-ancient-egypt-budge.yml',
@@ -181,7 +184,7 @@ test('manual materialization audits are hosted, pinned, locked and non-mutating'
   ]) {
     const content = requireWorkflow(file);
     assert.ok(content.includes(PINNED_SETUP_BUN), `${file} must pin setup-bun`);
-    assert.match(content, /runs-on: ubuntu-latest/);
+    assert.match(content, SELF_HOSTED_LABELS);
     assert.match(content, /bun-version: '1\.4\.5'/);
     assert.match(content, /bun install --frozen-lockfile/);
     noMutatingGitOperations(content);

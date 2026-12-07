@@ -4,7 +4,7 @@ This document describes the GitHub Actions pipeline for `A-L-L-A-H/mw-corpus`. T
 
 ## 1. Design rules
 
-- **Hosted runners only.** Every job uses `ubuntu-latest`; no self-hosted runners.
+- **Approved runners only.** Every job uses either GitHub-hosted `ubuntu-latest` or the organization's self-hosted runners with labels `[self-hosted, Linux, X64, default]`. Unmanaged runners are forbidden.
 - **Bun-only installs.** Root dependencies use `bun install --frozen-lockfile` with the tracked root `bun.lock`. `apps/web` is excluded from the root workspace and has its own `apps/web/bun.lock` and frozen install.
 - **Pinned actions only.** Every `uses:` is pinned to a 40-character commit SHA. `setup-bun` is pinned at `v2.2.0`; release tooling and scanners are pinned at their reviewed SHAs.
 - **Least privilege.** All non-release workflows use `contents: read` and no write scopes. `release.yml` is the sole exception, with protected `contents` and `packages` write scopes.
@@ -49,7 +49,7 @@ The test verifies that:
 - every workflow except `release.yml` is read-only and non-mutating;
 - `release.yml` uses bun, frozen installs, release scripts, environment protection, and is the only workflow allowed `gh release create`;
 - all actions are SHA-pinned;
-- all runners are hosted;
+- all runners use approved labels: GitHub-hosted `ubuntu-latest` or org self-hosted `[self-hosted, Linux, X64, default]`;
 - no workflow uses pnpm, `npx`, or `npm ci/install/run/test`;
 - dependency installs are frozen;
 - Docker and security workflows contain their required scanners and smoke checks;

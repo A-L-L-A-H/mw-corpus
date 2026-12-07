@@ -22,7 +22,7 @@ env:
 jobs:
   dependency-audit:
     name: Dependency vulnerability audit
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 15
     steps:
       - name: Checkout candidate
@@ -57,7 +57,7 @@ jobs:
 
   secret-scan:
     name: Repository secret scan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 15
     steps:
       - name: Checkout full history for secret scanning
@@ -77,7 +77,7 @@ jobs:
 
   container-scan:
     name: Container image vulnerability scan
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 30
     steps:
       - name: Checkout candidate
@@ -110,7 +110,7 @@ jobs:
     name: Security complete
     if: always()
     needs: [dependency-audit, secret-scan, container-scan]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 5
     steps:
       - name: Require every security gate to succeed
