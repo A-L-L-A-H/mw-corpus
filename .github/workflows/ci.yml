@@ -22,7 +22,7 @@ env:
 jobs:
   workflow-safety:
     name: Workflow safety gate
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 5
     steps:
       - name: Checkout candidate
@@ -37,7 +37,7 @@ jobs:
   core:
     name: Core gates and Fastify API Engine
     needs: [workflow-safety]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 60
     steps:
       - name: Checkout candidate
@@ -130,7 +130,7 @@ jobs:
   web:
     name: Web catalog, typecheck, tests and build
     needs: [workflow-safety]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 25
     steps:
       - name: Checkout candidate
@@ -180,7 +180,7 @@ jobs:
     name: CI complete
     if: always()
     needs: [workflow-safety, core, web]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 5
     steps:
       - name: Require every CI gate to succeed
