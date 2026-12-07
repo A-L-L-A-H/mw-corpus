@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   merge-conflict-preview:
-    runs-on: [self-hosted, linux, x64, default]
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 20
     steps:
       - name: Checkout without persisted credentials
