@@ -1,12 +1,3 @@
-<<<<<<< HEAD
-# mw-corpus — Immutable epistemic source corpus with HTTP and MCP citation APIs.
-
-**Repository:** [`A-L-L-A-H/mw-corpus`](https://github.com/A-L-L-A-H/mw-corpus) · **Stack:** TypeScript · Bun · Docker
-
-## What it does
-
-Stores versioned RGBL/Q4Q/Asmaul Husna references with SHA-256 provenance and strict eight-layer separation.
-=======
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/bjo163/rocksoul-assets/main/moonwitness/brand/logo-horizontal.svg" alt="MoonWitness" width="380" />
@@ -273,38 +264,11 @@ typed SDK + CLI
 ```
 
 Runtime databases, FTS indexes, caches, and search artifacts must remain rebuildable from released corpus inputs.
->>>>>>> dev
 
 ## Quick start
 
 ```bash
 bun install
-<<<<<<< HEAD
-bun run build
-bun run start
-```
-
-## Verify
-
-```bash
-bun test
-bun run typecheck
-```
-
-## Configuration
-
-- **Port:** 4420
-- **Key configuration:** MW_CORPUS_PORT
-
-```bash
-docker build -t ghcr.io/a-l-l-a-h/mw-corpus:latest .
-docker run -p 4420:4420 ghcr.io/a-l-l-a-h/mw-corpus:latest
-```
-
-## Notes
-
-Each record carries one explicit epistemic layer and origin actor; unlabeled records fail closed.
-=======
 bun run check
 
 # Development: API on http://localhost:4310 and web on http://localhost:5174
@@ -445,4 +409,3 @@ dev   ← all development
 Corpus ingestion, materialization, API/runtime, docs and release preparation land in `dev`. Stable promotion is `dev → main`.
 
 [Read the branching contract →](docs/BRANCHING.md)
->>>>>>> dev
