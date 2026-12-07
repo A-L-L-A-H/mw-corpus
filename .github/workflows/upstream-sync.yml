@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   audit:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 60
     steps:
       - name: Checkout candidate without persisted credentials
