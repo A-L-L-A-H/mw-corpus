@@ -1,11 +1,11 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "/"
+    directory: "/apps/web"
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "04:00"
+      time: "04:15"
     target-branch: "dev"
     labels:
       - "dependencies"
@@ -13,3 +13,9 @@ updates:
     commit-message:
       prefix: "chore(deps): "
     open-pull-requests-limit: 10
+    groups:
+      moonwitness-design-system:
+        patterns:
+          - "@moonwitness/ui"
+          - "@moonwitness/assets"
+          - "@moonwitness/design-tokens"
