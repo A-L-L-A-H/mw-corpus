@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * App-local Tailwind aliases. Canonical design tokens come from
+ * @moonwitness/ui/styles.css, imported in app/layout.tsx.
+ */
+:root {
+  --background: var(--mw-background);
+  --foreground: var(--mw-foreground);
+  --card: var(--mw-surface);
+  --card-foreground: var(--mw-surface-foreground);
+  --popover: var(--mw-popover);
+  --popover-foreground: var(--mw-popover-foreground);
+  --primary: var(--mw-primary);
+  --primary-foreground: var(--mw-primary-foreground);
+  --secondary: var(--mw-secondary);
+  --secondary-foreground: var(--mw-secondary-foreground);
+  --muted: var(--mw-muted);
+  --muted-foreground: var(--mw-muted-foreground);
+  --accent: var(--mw-accent);
+  --accent-foreground: var(--mw-accent-foreground);
+  --destructive: var(--mw-destructive);
+  --destructive-foreground: var(--mw-destructive-foreground);
+  --border: var(--mw-border);
+  --input: var(--mw-input);
+  --ring: var(--mw-focus);
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius));
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--mw-font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+
+  ::selection {
+    background-color: var(--mw-magenta);
+    color: var(--mw-on-magenta);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mw-focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

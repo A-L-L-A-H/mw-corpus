@@ -1,0 +1,318 @@
+{
+  "schema": "srgbl-research-case-index-v1",
+  "status": "unreviewed-source-pointers-only",
+  "license": "no scripture or translation text is embedded",
+  "textPolicy": {
+    "embedsScriptureText": false,
+    "embedsTranslationText": false,
+    "requiresExactEditionBeforeAnalysis": true,
+    "requiresRightsReviewBeforeAnalysis": true
+  },
+  "method": "srgbl-v8-textual-research-proposed",
+  "rightsAuditPolicy": {
+    "document": "docs/SRGBL-V8-SOURCE-EDITION-MATRIX.md",
+    "clearedRequires": [
+      "editionId",
+      "licenseExpression",
+      "evidenceUrl",
+      "reVerifiedOn",
+      "reviewedBy"
+    ],
+    "publicDomainInference": "prohibited",
+    "humanConfirmation": "pending"
+  },
+  "cases": [
+    {
+      "id": "quran-42-51",
+      "reference": {
+        "tradition": "islam",
+        "work": "al-quran",
+        "chapter": 42,
+        "verse": 51
+      },
+      "purpose": "Compare directly enumerated communication modes against inferred modes; do not invent revelation",
+      "rightsAudit": {
+        "status": "pending-human-rights-confirmation",
+        "reviewedBy": null,
+        "reviewedOn": null,
+        "assets": [
+          {
+            "kind": "quran-text",
+            "editionId": "quran-tanzil-uthmani",
+            "licenseExpression": "CC-BY-3.0",
+            "evidenceUrl": "https://tanzil.net/docs/Text_License",
+            "recordedIn": "datasets/quran-tanzil-uthmani/LICENSES/TANZIL.md",
+            "reVerifiedOn": "2026-08-27",
+            "conditions": [
+              "attribution-required",
+              "text-must-not-be-changed"
+            ],
+            "status": "documented-conditions-apply"
+          },
+          {
+            "kind": "interpretive-reading",
+            "editionId": null,
+            "licenseExpression": null,
+            "evidenceUrl": null,
+            "recordedIn": null,
+            "reVerifiedOn": null,
+            "status": "no-edition-selected"
+          }
+        ]
+      },
+      "intendedLevels": [
+        "S1",
+        "R2",
+        "G3"
+      ],
+      "rights": "unknown",
+      "sourceEdition": null,
+      "reviewer": null
+    },
+    {
+      "id": "quran-5-48",
+      "reference": {
+        "tradition": "islam",
+        "work": "al-quran",
+        "chapter": 5,
+        "verse": 48
+      },
+      "purpose": "Test Quran-anchored source-scoped comparative correction, not global proof",
+      "rightsAudit": {
+        "status": "pending-human-rights-confirmation",
+        "reviewedBy": null,
+        "reviewedOn": null,
+        "assets": [
+          {
+            "kind": "quran-text",
+            "editionId": "quran-tanzil-uthmani",
+            "licenseExpression": "CC-BY-3.0",
+            "evidenceUrl": "https://tanzil.net/docs/Text_License",
+            "recordedIn": "datasets/quran-tanzil-uthmani/LICENSES/TANZIL.md",
+            "reVerifiedOn": "2026-08-27",
+            "conditions": [
+              "attribution-required",
+              "text-must-not-be-changed"
+            ],
+            "status": "documented-conditions-apply"
+          },
+          {
+            "kind": "interpretive-reading",
+            "editionId": null,
+            "licenseExpression": null,
+            "evidenceUrl": null,
+            "recordedIn": null,
+            "reVerifiedOn": null,
+            "status": "no-edition-selected"
+          }
+        ]
+      },
+      "intendedLevels": [
+        "S1",
+        "R2",
+        "G3",
+        "B4"
+      ],
+      "rights": "unknown",
+      "sourceEdition": null,
+      "reviewer": null
+    },
+    {
+      "id": "quran-37-30",
+      "reference": {
+        "tradition": "islam",
+        "work": "al-quran",
+        "chapter": 37,
+        "verse": 30
+      },
+      "purpose": "OFFSIDE actor and addressee diagnostics require surrounding text, no editorial metaphor as literal scripture",
+      "neighboringContextRequired": true,
+      "contextScope": "chapter-neighbors",
+      "contextKind": "creative-metaphor-candidate",
+      "neighborReferences": [
+        {
+          "select": {
+            "kind": "verse-range",
+            "work": "al-quran",
+            "chapter": 37,
+            "fromVerse": 27,
+            "toVerse": 33
+          },
+          "resolve": "pending-exact-edition",
+          "textEmbedded": false,
+          "selectorResolved": false,
+          "note": "Range pointer only. Who acts and who is addressed is settled by these neighbours, and that cannot be read until an exact licensed edition is chosen for the range."
+        }
+      ],
+      "actor": "unknown-pending-exact-edition",
+      "recipient": "unknown-pending-exact-edition",
+      "metaphor": {
+        "label": "Master Gula",
+        "status": "editorial-candidate",
+        "literalVerseWording": false,
+        "note": "Editorial metaphor used for OFFSIDE diagnostics; it is not verse wording and must never be rendered as scripture or as the passage's own claim."
+      },
+      "rightsAudit": {
+        "status": "pending-human-rights-confirmation",
+        "reviewedBy": null,
+        "reviewedOn": null,
+        "assets": [
+          {
+            "kind": "quran-text",
+            "editionId": "quran-tanzil-uthmani",
+            "licenseExpression": "CC-BY-3.0",
+            "evidenceUrl": "https://tanzil.net/docs/Text_License",
+            "recordedIn": "datasets/quran-tanzil-uthmani/LICENSES/TANZIL.md",
+            "reVerifiedOn": "2026-08-27",
+            "conditions": [
+              "attribution-required",
+              "text-must-not-be-changed"
+            ],
+            "status": "documented-conditions-apply"
+          },
+          {
+            "kind": "interpretive-reading",
+            "editionId": null,
+            "licenseExpression": null,
+            "evidenceUrl": null,
+            "recordedIn": null,
+            "reVerifiedOn": null,
+            "status": "no-edition-selected"
+          }
+        ]
+      },
+      "intendedLevels": [
+        "S1",
+        "R2",
+        "G3",
+        "B4"
+      ],
+      "rights": "unknown",
+      "sourceEdition": null,
+      "reviewer": null
+    },
+    {
+      "id": "quran-20-5",
+      "reference": {
+        "tradition": "islam",
+        "work": "al-quran",
+        "chapter": 20,
+        "verse": 5
+      },
+      "purpose": "Distinct attributed theological/editorial reference; never claim literal football coaching text",
+      "contextScope": "chapter-neighbors",
+      "contextKind": "literary-context",
+      "neighborReferences": [
+        {
+          "select": {
+            "kind": "chapter-range",
+            "work": "al-quran",
+            "chapter": 20,
+            "fromVerse": 1,
+            "toVerse": 8
+          },
+          "resolve": "pending-exact-edition",
+          "textEmbedded": false,
+          "selectorResolved": false,
+          "note": "Chapter-opening pointer. The verse is read inside its own literary unit, so no wording and no spatial claim is asserted here."
+        }
+      ],
+      "metaphor": null,
+      "rightsAudit": {
+        "status": "pending-human-rights-confirmation",
+        "reviewedBy": null,
+        "reviewedOn": null,
+        "assets": [
+          {
+            "kind": "quran-text",
+            "editionId": "quran-tanzil-uthmani",
+            "licenseExpression": "CC-BY-3.0",
+            "evidenceUrl": "https://tanzil.net/docs/Text_License",
+            "recordedIn": "datasets/quran-tanzil-uthmani/LICENSES/TANZIL.md",
+            "reVerifiedOn": "2026-08-27",
+            "conditions": [
+              "attribution-required",
+              "text-must-not-be-changed"
+            ],
+            "status": "documented-conditions-apply"
+          },
+          {
+            "kind": "interpretive-reading",
+            "editionId": null,
+            "licenseExpression": null,
+            "evidenceUrl": null,
+            "recordedIn": null,
+            "reVerifiedOn": null,
+            "status": "no-edition-selected"
+          }
+        ]
+      },
+      "intendedLevels": [
+        "S1",
+        "R2",
+        "B4"
+      ],
+      "rights": "unknown",
+      "sourceEdition": null,
+      "reviewer": null
+    },
+    {
+      "id": "quran-2-82",
+      "reference": {
+        "tradition": "islam",
+        "work": "al-quran",
+        "chapter": 2,
+        "verse": 82
+      },
+      "purpose": "Test multiple key candidates, recipients and bounded message without promoting unratified keys",
+      "rightsAudit": {
+        "status": "pending-human-rights-confirmation",
+        "reviewedBy": null,
+        "reviewedOn": null,
+        "assets": [
+          {
+            "kind": "quran-text",
+            "editionId": "quran-tanzil-uthmani",
+            "licenseExpression": "CC-BY-3.0",
+            "evidenceUrl": "https://tanzil.net/docs/Text_License",
+            "recordedIn": "datasets/quran-tanzil-uthmani/LICENSES/TANZIL.md",
+            "reVerifiedOn": "2026-08-27",
+            "conditions": [
+              "attribution-required",
+              "text-must-not-be-changed"
+            ],
+            "status": "documented-conditions-apply"
+          },
+          {
+            "kind": "interpretive-reading",
+            "editionId": null,
+            "licenseExpression": null,
+            "evidenceUrl": null,
+            "recordedIn": null,
+            "reVerifiedOn": null,
+            "status": "no-edition-selected"
+          }
+        ]
+      },
+      "intendedLevels": [
+        "S1",
+        "R2",
+        "G3",
+        "B4",
+        "L5"
+      ],
+      "rights": "unknown",
+      "sourceEdition": null,
+      "reviewer": null
+    }
+  ],
+  "qualityGate": {
+    "reviewRequired": true,
+    "exactPassageIdRequiredBeforeAnalysis": true,
+    "editionRequired": true,
+    "rightsReviewRequired": true,
+    "cannotAssumeMiracle": true,
+    "cannotInheritSwingScore": true
+  },
+  "note": "No claim has a canonical passage ID, source text, reviewed annotation, or SRGBL score until individually verified against a pinned corpus source."
+}

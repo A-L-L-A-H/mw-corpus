@@ -1,0 +1,56 @@
+# Git and local metadata
+.git
+.gitattributes
+.gitignore
+.plan/
+issue.json
+issue-plan.json
+ROCKSOUL-REPO.json
+ROCKSOUL-TODO.json
+TODO.md
+CHANGELOG.md
+CONTRIBUTING.md
+GOVERNANCE.md
+SECURITY.md
+
+# Package manager leftovers. Bun is canonical; pnpm files are integration residue.
+node_modules/
+**/node_modules/
+.pnpm-store/
+pnpm-lock.yaml
+pnpm-workspace.yaml
+*.bunx
+
+# Build/test output. The SQLite DB is rebuilt inside the image.
+dist/
+.turbo/
+coverage/
+**/coverage/
+*.tsbuildinfo
+*.log
+
+# Local secrets and overrides. .env.example stays available for documentation.
+.env
+.env.*
+!.env.example
+
+# CI/editor noise
+.github/
+.vscode/
+.idea/
+.DS_Store
+
+# Not needed by the API image. Host development uses these directly.
+docs/
+fixtures/
+ingestion/
+release/
+spec/
+tests/
+
+# Dataset noise. build-sqlite-database.ts needs manifests, registry.json and
+# datasets/**/data/core/**/*.jsonl; everything below is non-build input.
+datasets/**/*.md
+datasets/**/CHECKSUMS.*
+datasets/**/LICENSES/
+datasets/registries/snapshots/

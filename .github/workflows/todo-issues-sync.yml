@@ -1,0 +1,79 @@
+name: TODO ↔ Issues Sync
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: todo-issues-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - run: bun install --frozen-lockfile
+
+      - name: Issues → TODO (check only)
+        id: reconcile
+        if: github.event_name == 'issues' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TODO_SYNC_NO_WRITE: '1'
+        run: |
+          set +e
+          bun run todo:sync:issue --check 2>&1 | tee todo-sync-report.txt
+          status=${PIPESTATUS[0]}
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          if [ "$status" -eq 1 ]; then
+            {
+              echo '### TODO.md drift detected'
+              echo 'The GitHub issue state no longer matches `TODO.md`. Open a pull request that updates the checkbox; this workflow does not write to protected branches.'
+              echo '```'
+              cat todo-sync-report.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
+
+      - name: Upload reconciliation report
+        if: github.event_name == 'issues' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: todo-sync-report
+          path: todo-sync-report.txt
+          if-no-files-found: ignore
+
+      - name: Fail on drift or sync error
+        if: github.event_name == 'issues' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          RECONCILE_STATUS: ${{ steps.reconcile.outputs.status }}
+        run: |
+          if [ "$RECONCILE_STATUS" = "1" ]; then
+            echo "::error::TODO.md drift detected; update TODO.md through a pull request."
+            exit 1
+          fi
+          if [ "$RECONCILE_STATUS" != "0" ]; then
+            echo "::error::TODO reconciliation failed with status ${RECONCILE_STATUS:-unknown}."
+            exit 1
+          fi
