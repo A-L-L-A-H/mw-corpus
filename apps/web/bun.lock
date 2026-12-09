@@ -5,7 +5,7 @@
     "": {
       "name": "@moonwitness/corpus-web",
       "dependencies": {
-        "@moonwitness/ui": "11.0.0",
+        "@moonwitness/ui": "^15.1.1",
         "@radix-ui/react-scroll-area": "^1.4.0",
         "@radix-ui/react-select": "^2.4.1",
         "@radix-ui/react-separator": "^1.2.0",
@@ -15,6 +15,7 @@
         "clsx": "^2.1.1",
         "lucide-react": "^1.61.0",
         "next": "16.5.0",
+        "radix-ui": "^1.8.1",
         "react": "19.2.8",
         "react-dom": "19.2.8",
         "react-intl": "^12.2.3",
@@ -118,7 +119,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@moonwitness/ui": ["@moonwitness/ui@11.0.0", "", { "peerDependencies": { "cmdk": ">=1.1.1", "pixelfx": ">=0.1.0", "radix-ui": ">=1.6.7", "react": ">=18", "react-dom": ">=18", "sonner": ">=2" }, "optionalPeers": ["cmdk", "pixelfx", "sonner"] }, "sha512-UA70ykdKXUIr/wPXQwJg+egJy0iDgXQ0NX6u7iOMtMbzjsswGacA8qnbvyouMeBZKsc8RggW+oHRjy/cSvYA2A=="],
+    "@moonwitness/ui": ["@moonwitness/ui@15.1.1", "", { "peerDependencies": { "cmdk": ">=1.1.1", "pixelfx": ">=0.1.0", "radix-ui": ">=1.6.7", "react": ">=18", "react-dom": ">=18", "sonner": ">=2" }, "optionalPeers": ["cmdk", "pixelfx", "sonner"] }, "sha512-h4Gosp7MyDBJsM/J913KF2qtTCj1R1PJ66QH7vQG8iKRLuBouW4ZmA8XN7J58Hheq6mHry2D/ynDLRSIglmYIQ=="],
 
     "@next/env": ["@next/env@16.5.0", "", {}, "sha512-OjJ76ZNpTqioAHu8DI2MEx5J0hmHwaRHq/rN7KHb0HkjNiryFwvcQ+6hg3WrrFaIBrA7CyyeYm0Sbsy2FQw5uA=="],
 
