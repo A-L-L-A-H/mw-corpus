@@ -1,5 +1,3 @@
-name: mw-corpus
-
 services:
   corpus-engine:
     build:
