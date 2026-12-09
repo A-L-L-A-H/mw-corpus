@@ -21,9 +21,7 @@ services:
       TZ: ${TZ:-UTC}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       CORPUS_DB_PATH: ${CORPUS_DB_PATH:-/data/corpus.sqlite}
-
-    ports:
-      - "${PORT:-3030}:${PORT:-3030}"
+      CORPUS_DB_URL: ${CORPUS_DB_URL:-}
 
     expose:
       - "${PORT:-3030}"
@@ -46,7 +44,7 @@ services:
     healthcheck:
       test:
         - CMD
-        - bun
+        - node
         - -e
         - "fetch('http://127.0.0.1:' + (process.env.PORT || 3030) + '/v1/health').then(r=>r.json()).then(j=>process.exit(j.status==='healthy'?0:1)).catch(()=>process.exit(1))"
       interval: 30s
@@ -57,24 +55,24 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "2.0"
-          memory: 2G
-        reservations:
-          cpus: "0.25"
+          cpus: "1.0"
           memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 128M
 
     logging:
       driver: json-file
       options:
-        max-size: "10m"
-        max-file: "3"
+        max-size: "5m"
+        max-file: "2"
 
   corpus-web:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
       args:
-        NEXT_PUBLIC_RGBL_API_URL: ${NEXT_PUBLIC_RGBL_API_URL:-http://corpus-engine:${PORT:-3030}}
+        NEXT_PUBLIC_RGBL_API_URL: ${NEXT_PUBLIC_RGBL_API_URL:-https://corpus.e-isp.id}
     image: ${WEB_IMAGE:-moonwitness-corpus-web:local}
     restart: unless-stopped
     stop_grace_period: 10s
@@ -90,10 +88,7 @@ services:
       TZ: ${TZ:-UTC}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       # Point web to the API service (inlined at build time in static export)
-      NEXT_PUBLIC_RGBL_API_URL: ${NEXT_PUBLIC_RGBL_API_URL:-http://corpus-engine:${PORT:-3030}}
-
-    ports:
-      - "${WEB_PORT:-5174}:${WEB_PORT:-5174}"
+      NEXT_PUBLIC_RGBL_API_URL: ${NEXT_PUBLIC_RGBL_API_URL:-https://corpus.e-isp.id}
 
     expose:
       - "${WEB_PORT:-5174}"
@@ -124,17 +119,17 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "1.0"
-          memory: 1G
-        reservations:
-          cpus: "0.1"
+          cpus: "0.5"
           memory: 256M
+        reservations:
+          cpus: "0.05"
+          memory: 64M
 
     logging:
       driver: json-file
       options:
-        max-size: "10m"
-        max-file: "3"
+        max-size: "5m"
+        max-file: "2"
 
     depends_on:
       corpus-engine:

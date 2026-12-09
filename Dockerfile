@@ -44,10 +44,10 @@ COPY datasets/ ./datasets/
 RUN bun run build:sqlite
 
 # ---------------------------------------------------------------------------
-# runtime: minimal, non-root, read-only root filesystem. The corpus DB is
-# baked in, then seeded into a writable named volume by the entrypoint.
+# runtime: Node 22 Alpine (provides native node:sqlite DatabaseSync),
+# non-root, read-only root filesystem. Seeds /data from CORPUS_DB_URL or baked DB.
 # ---------------------------------------------------------------------------
-FROM oven/bun:1.4.5-alpine AS runtime
+FROM node:22-alpine AS runtime
 
 WORKDIR /app
 
@@ -61,7 +61,7 @@ ENV NODE_ENV=production \
     LOG_LEVEL=info \
     CORPUS_DB_PATH=/data/corpus.sqlite
 
-RUN mkdir -p /data /app/dist && chown -R bun:bun /data
+RUN mkdir -p /data /app/dist && chown -R node:node /data /app/dist
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
@@ -83,8 +83,16 @@ if [ ! -s "$dst" ]; then
   case "$dst" in
     /data/*)
       mkdir -p "$(dirname "$dst")"
-      cp "$src" "$dst.tmp"
-      mv "$dst.tmp" "$dst"
+      if [ -n "${CORPUS_DB_URL:-}" ]; then
+        node -e "const fs=require('fs'),{Readable}=require('stream'),{pipeline}=require('stream/promises');(async()=>{const r=await fetch(process.env.CORPUS_DB_URL);if(!r.ok||!r.body)throw new Error('HTTP '+r.status);await pipeline(Readable.fromWeb(r.body),fs.createWriteStream(process.argv[1]));})().catch(e=>{console.error(e);process.exit(1);})" "$dst.tmp"
+        mv "$dst.tmp" "$dst"
+      elif [ -s "$src" ]; then
+        cp "$src" "$dst.tmp"
+        mv "$dst.tmp" "$dst"
+      else
+        echo "corpus database missing at $dst and $src; set CORPUS_DB_URL or mount volume" >&2
+        exit 1
+      fi
       ;;
     *)
       echo "corpus database missing at $dst; mount a file there or use /data/corpus.sqlite" >&2
@@ -98,9 +106,9 @@ EOF
 
 RUN chmod 0755 /usr/local/bin/docker-entrypoint.sh
 
-USER bun
+USER node
 
 EXPOSE 3030
 
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
-CMD ["bun", "run", "serve"]
+CMD ["./node_modules/.bin/tsx", "apps/api/src/server.ts"]
